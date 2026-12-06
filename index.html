@@ -1,1 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vellero — Discover Your Next Favorite</title>
+  <style>
+    :root {
+      --ink: #20201e;
+      --muted: #77756f;
+      --paper: #fbfaf7;
+      --accent: #c6a77a;
+      --line: #e8e5df;
+    }
 
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .announcement {
+      padding: 10px 16px;
+      background: var(--ink);
+      color: white;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: .08em;
+    }
+
+    header {
+      min-height: 76px;
+      padding: 0 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .logo {
+      font-family: Georgia, serif;
+      font-size: 29px;
+      letter-spacing: .12em;
+    }
+
+    nav, .header-links {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      font-size: 13px;
+    }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      padding: 70px 9%;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.48), rgba(0,0,0,.03)),
+        url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2000&q=85")
+        center 45% / cover;
+      color: white;
+    }
+
+    .hero-copy { max-width: 500px; }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0;
+      font-family: Georgia, serif;
+      font-size: clamp(42px, 6vw, 72px);
+      font-weight: normal;
+      line-height: 1.04;
+    }
+
+    .hero p {
+      max-width: 390px;
+      line-height: 1.7;
+      color: #f3f1ed;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 15px 25px;
+      background: white;
+      color: var(--ink);
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    section { padding: 76px 7%; }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: 36px;
+      font-weight: normal;
+    }
+
+    .section-heading a {
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      background: #eeeae2;
+    }
+
+    .product-info {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      font-size: 14px;
+    }
+
+    .price { color: var(--muted); }
+
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f0ede6;
+    }
+
+    .story img {
+      width: 100%;
+      height: 100%;
+      min-height: 380px;
+      object-fit: cover;
+    }
+
+    .story-copy {
+      align-self: center;
+      padding: 60px 12%;
+    }
+
+    .story-copy p {
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .text-link {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 12px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .newsletter {
+      text-align: center;
+      background: #e9e4da;
+    }
+
+    .newsletter p { color: var(--muted); }
+
+    .signup {
+      display: flex;
+      max-width: 440px;
+      margin: 25px auto 0;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .signup input {
+      flex: 1;
+      min-width: 0;
+      padding: 14px 4px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 14px;
+    }
+
+    .signup button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 35px 7%;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    @media (max-width: 750px) {
+      header { padding: 18px 5%; flex-wrap: wrap; gap: 16px; }
+      nav { order: 3; width: 100%; justify-content: center; gap: 18px; }
+      .header-links { gap: 14px; }
+      .hero { min-height: 500px; padding: 55px 7%; }
+      section { padding: 55px 5%; }
+      .products { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
+      .story { grid-template-columns: 1fr; }
+      .story img { min-height: 280px; }
+      .story-copy { padding: 45px 8%; }
+      footer { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Complimentary shipping on orders over $75</div>
+
+  <header>
+    <a class="logo" href="#">VELLERO</a>
+    <nav aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="#story">Our Story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-links">
+      <a href="#shop">Search</a>
+      <a href="#shop">Cart (0)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">The latest collection</span>
+        <h1>Made for your everyday.</h1>
+        <p>Thoughtful design, considered details, and pieces you’ll reach for again and again.</p>
+        <a class="button" href="#shop">Shop the collection</a>
+      </div>
+    </section>
+
+    <section id="shop">
+      <div class="section-heading">
+        <h2>Featured favorites</h2>
+        <a href="#shop">Shop all</a>
+      </div>
+
+      <div class="products">
+        <article>
+          <img class="product-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Featured Vellero product">
+          <div class="product-info"><span>Everyday Essential</span><span class="price">$58</span></div>
+        </article>
+        <article>
+          <img class="product-image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Featured Vellero product">
+          <div class="product-info"><span>The Weekend Edit</span><span class="price">$72</span></div>
+        </article>
+        <article>
+          <img class="product-image" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Featured Vellero product">
+          <div class="product-info"><span>Signature Piece</span><span class="price">$64</span></div>
+        </article>
+        <article>
+          <img class="product-image" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="Featured Vellero product">
+          <div class="product-info"><span>New Season Find</span><span class="price">$85</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="story" id="story">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80" alt="A thoughtfully styled retail space">
+      <div class="story-copy">
+        <span class="eyebrow">The Vellero approach</span>
+        <h2>Less, but better.</h2>
+        <p>Vellero is built around thoughtful choices and pieces made to fit naturally into your life. Tell your customers what makes your brand—and your products—special.</p>
+        <a class="text-link" href="#contact">Discover Vellero</a>
+      </div>
+    </section>
+
+    <section class="newsletter" id="contact">
+      <span class="eyebrow">Stay in the loop</span>
+      <h2>A little note from Vellero</h2>
+      <p>Sign up for new arrivals, updates, and a welcome offer.</p>
+      <form class="signup">
+        <input type="email" placeholder="Your email address" aria-label="Your email address">
+        <button type="button">Subscribe →</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Vellero</span>
+    <span>Shipping · Returns · Privacy</span>
+    <span>Instagram · TikTok</span>
+  </footer>
+</body>
+</html>
