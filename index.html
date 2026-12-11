@@ -1,314 +1,374 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Vellero — Discover Your Next Favorite</title>
-  <style>
-    :root {
-      --ink: #20201e;
-      --muted: #77756f;
-      --paper: #fbfaf7;
-      --accent: #c6a77a;
-      --line: #e8e5df;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0c0e">
+    <meta name="description" content="Vellero — premium electric mobility and modern technology.">
 
-    * { box-sizing: border-box; }
+    <title>VELLERO — Move With Intent</title>
 
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .announcement {
-      padding: 10px 16px;
-      background: var(--ink);
-      color: white;
-      text-align: center;
-      font-size: 12px;
-      letter-spacing: .08em;
-    }
-
-    header {
-      min-height: 76px;
-      padding: 0 6%;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--line);
-      background: var(--paper);
-    }
-
-    .logo {
-      font-family: Georgia, serif;
-      font-size: 29px;
-      letter-spacing: .12em;
-    }
-
-    nav, .header-links {
-      display: flex;
-      align-items: center;
-      gap: 27px;
-      font-size: 13px;
-    }
-
-    .hero {
-      min-height: 570px;
-      display: flex;
-      align-items: center;
-      padding: 70px 9%;
-      background:
-        linear-gradient(90deg, rgba(0,0,0,.48), rgba(0,0,0,.03)),
-        url("https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2000&q=85")
-        center 45% / cover;
-      color: white;
-    }
-
-    .hero-copy { max-width: 500px; }
-
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-    }
-
-    h1 {
-      margin: 18px 0;
-      font-family: Georgia, serif;
-      font-size: clamp(42px, 6vw, 72px);
-      font-weight: normal;
-      line-height: 1.04;
-    }
-
-    .hero p {
-      max-width: 390px;
-      line-height: 1.7;
-      color: #f3f1ed;
-    }
-
-    .button {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 15px 25px;
-      background: white;
-      color: var(--ink);
-      font-size: 12px;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    section { padding: 76px 7%; }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      margin-bottom: 28px;
-    }
-
-    h2 {
-      margin: 0;
-      font-family: Georgia, serif;
-      font-size: 36px;
-      font-weight: normal;
-    }
-
-    .section-heading a {
-      font-size: 12px;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .products {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-    }
-
-    .product-image {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      background: #eeeae2;
-    }
-
-    .product-info {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding-top: 12px;
-      font-size: 14px;
-    }
-
-    .price { color: var(--muted); }
-
-    .story {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #f0ede6;
-    }
-
-    .story img {
-      width: 100%;
-      height: 100%;
-      min-height: 380px;
-      object-fit: cover;
-    }
-
-    .story-copy {
-      align-self: center;
-      padding: 60px 12%;
-    }
-
-    .story-copy p {
-      color: var(--muted);
-      line-height: 1.8;
-    }
-
-    .text-link {
-      display: inline-block;
-      margin-top: 12px;
-      font-size: 12px;
-      text-decoration: underline;
-      text-underline-offset: 4px;
-    }
-
-    .newsletter {
-      text-align: center;
-      background: #e9e4da;
-    }
-
-    .newsletter p { color: var(--muted); }
-
-    .signup {
-      display: flex;
-      max-width: 440px;
-      margin: 25px auto 0;
-      border-bottom: 1px solid var(--ink);
-    }
-
-    .signup input {
-      flex: 1;
-      min-width: 0;
-      padding: 14px 4px;
-      border: 0;
-      outline: 0;
-      background: transparent;
-      font-size: 14px;
-    }
-
-    .signup button {
-      border: 0;
-      background: transparent;
-      cursor: pointer;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    footer {
-      display: flex;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 35px 7%;
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    @media (max-width: 750px) {
-      header { padding: 18px 5%; flex-wrap: wrap; gap: 16px; }
-      nav { order: 3; width: 100%; justify-content: center; gap: 18px; }
-      .header-links { gap: 14px; }
-      .hero { min-height: 500px; padding: 55px 7%; }
-      section { padding: 55px 5%; }
-      .products { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
-      .story { grid-template-columns: 1fr; }
-      .story img { min-height: 280px; }
-      .story-copy { padding: 45px 8%; }
-      footer { flex-direction: column; }
-    }
-  </style>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
+
 <body>
-  <div class="announcement">Complimentary shipping on orders over $75</div>
 
-  <header>
-    <a class="logo" href="#">VELLERO</a>
-    <nav aria-label="Main navigation">
-      <a href="#shop">Shop</a>
-      <a href="#story">Our Story</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <div class="header-links">
-      <a href="#shop">Search</a>
-      <a href="#shop">Cart (0)</a>
+    <div class="announcement">
+        VELLERO TECH — THE NEXT CHAPTER IS IN DEVELOPMENT.
+        <a href="#story"> DISCOVER MORE →</a>
     </div>
-  </header>
 
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">The latest collection</span>
-        <h1>Made for your everyday.</h1>
-        <p>Thoughtful design, considered details, and pieces you’ll reach for again and again.</p>
-        <a class="button" href="#shop">Shop the collection</a>
-      </div>
-    </section>
+    <header class="header">
+        <a href="#" class="logo">
+            <span class="logo-symbol">V<span>E</span></span>
+            <span class="logo-text">VELLERO</span>
+        </a>
 
-    <section id="shop">
-      <div class="section-heading">
-        <h2>Featured favorites</h2>
-        <a href="#shop">Shop all</a>
-      </div>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+        </button>
 
-      <div class="products">
-        <article>
-          <img class="product-image" src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Featured Vellero product">
-          <div class="product-info"><span>Everyday Essential</span><span class="price">$58</span></div>
-        </article>
-        <article>
-          <img class="product-image" src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Featured Vellero product">
-          <div class="product-info"><span>The Weekend Edit</span><span class="price">$72</span></div>
-        </article>
-        <article>
-          <img class="product-image" src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Featured Vellero product">
-          <div class="product-info"><span>Signature Piece</span><span class="price">$64</span></div>
-        </article>
-        <article>
-          <img class="product-image" src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=800&q=80" alt="Featured Vellero product">
-          <div class="product-info"><span>New Season Find</span><span class="price">$85</span></div>
-        </article>
-      </div>
-    </section>
+        <nav class="navigation" id="navigation">
+            <a href="#home">Home</a>
+            <a href="#collection">Collection</a>
+            <a href="#story">Our Story</a>
+            <a href="#contact">Contact</a>
+        </nav>
 
-    <section class="story" id="story">
-      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80" alt="A thoughtfully styled retail space">
-      <div class="story-copy">
-        <span class="eyebrow">The Vellero approach</span>
-        <h2>Less, but better.</h2>
-        <p>Vellero is built around thoughtful choices and pieces made to fit naturally into your life. Tell your customers what makes your brand—and your products—special.</p>
-        <a class="text-link" href="#contact">Discover Vellero</a>
-      </div>
-    </section>
+        <button class="bag-button" id="open-bag">
+            BAG <span id="bag-count">0</span>
+        </button>
+    </header>
 
-    <section class="newsletter" id="contact">
-      <span class="eyebrow">Stay in the loop</span>
-      <h2>A little note from Vellero</h2>
-      <p>Sign up for new arrivals, updates, and a welcome offer.</p>
-      <form class="signup">
-        <input type="email" placeholder="Your email address" aria-label="Your email address">
-        <button type="button">Subscribe →</button>
-      </form>
-    </section>
-  </main>
+    <main>
 
-  <footer>
-    <span>© 2026 Vellero</span>
-    <span>Shipping · Returns · Privacy</span>
-    <span>Instagram · TikTok</span>
-  </footer>
+        <!-- HERO -->
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+                <p class="eyebrow">VELLERO TECH / THE FUTURE OF MOBILITY</p>
+
+                <h1>
+                    MOVE WITH<br>
+                    <span>INTENT.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A new perspective on electric mobility.
+                    Purposeful design, modern engineering,
+                    and technology built around movement.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#collection" class="button button-primary">
+                        EXPLORE VELLERO ↗
+                    </a>
+
+                    <a href="#story" class="button button-secondary">
+                        OUR DIRECTION →
+                    </a>
+                </div>
+
+                <p class="hero-caption">
+                    DESIGNED WITH PURPOSE. BUILT FOR WHAT'S NEXT.
+                </p>
+            </div>
+
+            <div class="hero-visual">
+                <div class="visual-grid"></div>
+                <div class="visual-circle circle-one"></div>
+                <div class="visual-circle circle-two"></div>
+
+                <div class="visual-center">
+                    <span>VE</span>
+                </div>
+
+                <div class="visual-label">
+                    <span>01 / FORM STUDY</span>
+                    <span>VELLERO TECH</span>
+                </div>
+
+                <span class="visual-side-text">DESIGNED TO MOVE FORWARD</span>
+            </div>
+
+            <div class="hero-footer">
+                <span>01 — 03</span>
+                <span>DESIGN / ENGINEERING / MOTION</span>
+                <span>SCROLL TO EXPLORE ↓</span>
+            </div>
+
+        </section>
+
+        <!-- BRAND STATEMENT -->
+
+        <section class="brand-strip">
+            <p>EVERY DETAIL HAS A PURPOSE.</p>
+            <span>✳</span>
+            <p>FORM FOLLOWS FUNCTION.</p>
+        </section>
+
+        <!-- COLLECTION -->
+
+        <section class="collection section" id="collection">
+
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">01 / THE COLLECTION</p>
+                    <h2>EXPLORE <span>VELLERO.</span></h2>
+                </div>
+
+                <p class="section-description">
+                    Explore the direction of Vellero.
+                    Product listings below are placeholders,
+                    not confirmed inventory.
+                </p>
+            </div>
+
+            <div class="filters">
+                <button class="filter active" data-filter="all" aria-pressed="true">ALL</button>
+                <button class="filter" data-filter="scooters" aria-pressed="false">SCOOTERS</button>
+                <button class="filter" data-filter="mobility" aria-pressed="false">MOBILITY</button>
+                <button class="filter" data-filter="accessories" aria-pressed="false">ACCESSORIES</button>
+            </div>
+
+            <div class="products">
+
+                <article class="product-card" data-category="scooters">
+
+                    <div class="product-image product-image-one">
+                        <div class="placeholder-art">VE<span>01</span></div>
+                        <span class="product-label">CONCEPT / PLACEHOLDER</span>
+                    </div>
+
+                    <div class="product-information">
+                        <div>
+                            <p class="product-category">ELECTRIC SCOOTERS</p>
+                            <h3>Product name goes here</h3>
+                        </div>
+                        <p class="price">PRICE TBA</p>
+                    </div>
+
+                    <p class="product-description">
+                        Replace with the actual product description and verified specifications.
+                    </p>
+
+                    <button class="add-button" data-product="ves">
+                        ADD TO DEMO BAG +
+                    </button>
+
+                    <p class="payment-status">PAYMENT NOT CONNECTED</p>
+
+                </article>
+
+                <article class="product-card" data-category="mobility">
+
+                    <div class="product-image product-image-two">
+                        <div class="placeholder-art">VE<span>02</span></div>
+                        <span class="product-label">CONCEPT / PLACEHOLDER</span>
+                    </div>
+
+                    <div class="product-information">
+                        <div>
+                            <p class="product-category">ELECTRIC MOBILITY</p>
+                            <h3>Product name goes here</h3>
+                        </div>
+                        <p class="price">PRICE TBA</p>
+                    </div>
+
+                    <p class="product-description">
+                        Add an approved product name, description, and confirmed specifications.
+                    </p>
+
+                    <button class="add-button" data-product="mobility">
+                        ADD TO DEMO BAG +
+                    </button>
+
+                    <p class="payment-status">PAYMENT NOT CONNECTED</p>
+
+                </article>
+
+                <article class="product-card" data-category="accessories">
+
+                    <div class="product-image product-image-three">
+                        <div class="placeholder-art">VE<span>03</span></div>
+                        <span class="product-label">CONCEPT / PLACEHOLDER</span>
+                    </div>
+
+                    <div class="product-information">
+                        <div>
+                            <p class="product-category">ACCESSORIES</p>
+                            <h3>Product name goes here</h3>
+                        </div>
+                        <p class="price">PRICE TBA</p>
+                    </div>
+
+                    <p class="product-description">
+                        Replace this sample with an actual Vellero accessory when available.
+                    </p>
+
+                    <button class="add-button" data-product="accessory">
+                        ADD TO DEMO BAG +
+                    </button>
+
+                    <p class="payment-status">PAYMENT NOT CONNECTED</p>
+
+                </article>
+
+            </div>
+
+            <p class="catalog-notice">
+                ✳ THESE ARE DESIGN PLACEHOLDERS, NOT PRODUCTS CURRENTLY AVAILABLE FOR PURCHASE.
+            </p>
+
+        </section>
+
+        <!-- BRAND STORY -->
+
+        <section class="story" id="story">
+
+            <div class="story-visual">
+                <div class="story-circle"></div>
+                <span>V / E</span>
+                <p>VELLERO / BRAND STUDY</p>
+            </div>
+
+            <div class="story-content">
+                <p class="eyebrow">02 / THE VELLERO DIRECTION</p>
+
+                <h2>
+                    LESS NOISE.<br>
+                    <span>MORE INTENTION.</span>
+                </h2>
+
+                <p>
+                    Vellero is being shaped around a simple idea:
+                    technology should feel purposeful.
+                </p>
+
+                <p>
+                    Minimalist design, forward-thinking technology,
+                    and attention to the details that matter.
+                    Every element should have a reason to exist.
+                </p>
+
+                <a href="#contact" class="story-link">
+                    DISCOVER VELLERO →
+                </a>
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section class="contact section" id="contact">
+
+            <div>
+                <p class="eyebrow">03 / CONTACT</p>
+                <h2>LET'S <span>TALK.</span></h2>
+            </div>
+
+            <div class="contact-information">
+                <p>
+                    Questions, business enquiries, or information
+                    about the future of Vellero?
+                </p>
+
+                <a href="mailto:vellero.co@gmail.com">
+                    VELLERO.CO@GMAIL.COM ↗
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <a href="#" class="logo">
+                <span class="logo-symbol">V<span>E</span></span>
+                <span class="logo-text">VELLERO</span>
+            </a>
+
+            <p>
+                MOVE WITH INTENT.<br>
+                DESIGNED FOR WHAT'S NEXT.
+            </p>
+
+            <div class="footer-links">
+                <a href="#collection">COLLECTION</a>
+                <a href="#story">OUR STORY</a>
+                <a href="#contact">CONTACT</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <span>© <span id="year"></span> VELLERO</span>
+
+            <div>
+                <a href="#contact">SHIPPING / RETURNS — ADD POLICY</a>
+                <a href="#contact">PRIVACY — ADD POLICY</a>
+                <a href="#contact">TERMS — ADD POLICY</a>
+            </div>
+
+            <span>PAYMENTS NOT CONNECTED</span>
+        </div>
+
+    </footer>
+
+    <!-- SHOPPING BAG -->
+
+    <div class="bag-overlay" id="bag-overlay" hidden></div>
+
+    <aside class="bag-panel" id="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden>
+
+        <div class="bag-header">
+            <div>
+                <p class="eyebrow">YOUR SELECTION</p>
+                <h2 id="bag-title">YOUR BAG <span id="bag-heading-count">(0)</span></h2>
+            </div>
+
+            <button class="close-bag" id="close-bag" aria-label="Close shopping bag">
+                ×
+            </button>
+        </div>
+
+        <div class="bag-items" id="bag-items">
+            <p class="empty-bag">Your bag is currently empty.</p>
+        </div>
+
+        <div class="bag-bottom">
+
+            <div class="subtotal">
+                <span>SUBTOTAL</span>
+                <strong id="subtotal">—</strong>
+            </div>
+
+            <p class="bag-notice">
+                This is a demonstration shopping bag.
+                No orders or payments are processed.
+            </p>
+
+            <button class="checkout-button" disabled>
+                CHECKOUT NOT CONNECTED
+            </button>
+
+            <button class="continue-button" id="continue-shopping">
+                CONTINUE EXPLORING
+            </button>
+
+        </div>
+
+    </aside>
+
+    <div class="screen-reader" id="announcer" aria-live="polite"></div>
+
 </body>
 </html>
