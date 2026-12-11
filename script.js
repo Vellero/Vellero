@@ -1,115 +1,58 @@
-/* =================================
-   VELLERO WEBSITE JAVASCRIPT
-================================= */
+
+/* ========================================
+   VELLERO — WEBSITE INTERACTIONS
+======================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    // =================================
-    // PRODUCT CATALOG
-    // =================================
+    // Mobile Navigation
 
-    // Demo entries only.
-    // Replace these with confirmed products later.
-
-    const products = {
-        ves: {
-            name: "Product name goes here",
-            price: null
-        },
-
-        mobility: {
-            name: "Product name goes here",
-            price: null
-        },
-
-        accessory: {
-            name: "Product name goes here",
-            price: null
-        }
-    };
-
-
-    // =================================
-    // FOOTER YEAR
-    // =================================
-
-    document.getElementById("year").textContent =
-        new Date().getFullYear();
-
-
-    // =================================
-    // MOBILE NAVIGATION
-    // =================================
-
-    const menuToggle = document.getElementById("menu-toggle");
-    const navigation = document.getElementById("navigation");
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
 
     menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
 
-        const isOpen = navigation.classList.toggle("open");
-
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
         menuToggle.setAttribute(
-            "aria-expanded",
-            String(isOpen)
+            "aria-label",
+            isOpen ? "Close navigation" : "Open navigation"
         );
-
     });
 
-    navigation.querySelectorAll("a").forEach(link => {
-
+    mainNav.querySelectorAll("a").forEach(link => {
         link.addEventListener("click", () => {
-
-            navigation.classList.remove("open");
-
-            menuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
+            mainNav.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute("aria-label", "Open navigation");
         });
-
     });
 
 
-    // =================================
-    // PRODUCT FILTERS
-    // =================================
+    // Product Filters
 
-    const filterButtons = document.querySelectorAll(".filter");
+    const filterButtons = document.querySelectorAll(".filter-button");
     const productCards = document.querySelectorAll(".product-card");
 
     filterButtons.forEach(button => {
 
         button.addEventListener("click", () => {
 
-            const selectedCategory = button.dataset.filter;
+            const selectedFilter = button.dataset.filter;
 
-            // Update active button
-
-            filterButtons.forEach(filter => {
-
-                const active = filter === button;
-
-                filter.classList.toggle("active", active);
-
-                filter.setAttribute(
-                    "aria-pressed",
-                    String(active)
-                );
-
+            filterButtons.forEach(item => {
+                item.classList.remove("active");
             });
 
-            // Filter products
+            button.classList.add("active");
 
             productCards.forEach(card => {
 
                 const category = card.dataset.category;
 
-                const shouldShow =
-                    selectedCategory === "all" ||
-                    category === selectedCategory;
-
-                card.hidden = !shouldShow;
+                card.hidden =
+                    selectedFilter !== "all" &&
+                    category !== selectedFilter;
 
             });
 
@@ -118,69 +61,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // =================================
-    // SHOPPING BAG
-    // =================================
+    // Shopping Bag
 
-    const bag = new Map();
+    const openBagButton = document.getElementById("openBag");
+    const closeBagButton = document.getElementById("closeBag");
+    const bagPanel = document.getElementById("bagPanel");
+    const bagOverlay = document.getElementById("bagOverlay");
 
-    const openBagButton = document.getElementById("open-bag");
-    const closeBagButton = document.getElementById("close-bag");
-    const continueButton = document.getElementById("continue-shopping");
+    const bagItemsContainer = document.getElementById("bagItems");
+    const bagCount = document.getElementById("bagCount");
+    const bagHeadingCount = document.getElementById("bagHeadingCount");
 
-    const bagPanel = document.getElementById("bag-panel");
-    const bagOverlay = document.getElementById("bag-overlay");
-
-    const bagItems = document.getElementById("bag-items");
-
-    const bagCount = document.getElementById("bag-count");
-    const bagHeadingCount = document.getElementById("bag-heading-count");
-
-    const subtotal = document.getElementById("subtotal");
-
-    const announcer = document.getElementById("announcer");
+    const bag = [];
 
     let previousFocus = null;
-
-
-    // =================================
-    // OPEN BAG
-    // =================================
 
     function openBag() {
 
         previousFocus = document.activeElement;
 
-        bagPanel.hidden = false;
+        bagPanel.classList.add("open");
+        bagPanel.removeAttribute("inert");
+        bagPanel.setAttribute("aria-hidden", "false");
+
         bagOverlay.hidden = false;
 
-        openBagButton.setAttribute(
-            "aria-expanded",
-            "true"
-        );
-
-        document.body.classList.add("no-scroll");
+        document.body.classList.add("bag-open");
 
         closeBagButton.focus();
 
     }
 
-
-    // =================================
-    // CLOSE BAG
-    // =================================
-
     function closeBag() {
 
-        bagPanel.hidden = true;
+        bagPanel.classList.remove("open");
+        bagPanel.setAttribute("inert", "");
+        bagPanel.setAttribute("aria-hidden", "true");
+
         bagOverlay.hidden = true;
 
-        openBagButton.setAttribute(
-            "aria-expanded",
-            "false"
-        );
-
-        document.body.classList.remove("no-scroll");
+        document.body.classList.remove("bag-open");
 
         if (previousFocus) {
             previousFocus.focus();
@@ -188,336 +108,136 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-
-    // =================================
-    // ADD PRODUCT
-    // =================================
-
-    function addProduct(productID) {
-
-        const product = products[productID];
-
-        if (!product) return;
-
-        if (bag.has(productID)) {
-
-            bag.get(productID).quantity++;
-
-        } else {
-
-            bag.set(productID, {
-                ...product,
-                quantity: 1
-            });
-
-        }
-
-        renderBag();
-
-        announcer.textContent =
-            `${product.name} added to your demo bag.`;
-
-        openBag();
-
-    }
-
-
-    // =================================
-    // CHANGE QUANTITY
-    // =================================
-
-    function changeQuantity(productID, amount) {
-
-        const product = bag.get(productID);
-
-        if (!product) return;
-
-        product.quantity += amount;
-
-        if (product.quantity <= 0) {
-
-            bag.delete(productID);
-
-        }
-
-        renderBag();
-
-    }
-
-
-    // =================================
-    // REMOVE PRODUCT
-    // =================================
-
-    function removeProduct(productID) {
-
-        const product = bag.get(productID);
-
-        if (!product) return;
-
-        bag.delete(productID);
-
-        renderBag();
-
-        announcer.textContent =
-            `${product.name} removed from your demo bag.`;
-
-    }
-
-
-    // =================================
-    // UPDATE BAG DISPLAY
-    // =================================
-
-    function renderBag() {
-
-        let totalItems = 0;
-
-        bag.forEach(product => {
-
-            totalItems += product.quantity;
-
-        });
-
-        bagCount.textContent = totalItems;
-
-        bagHeadingCount.textContent =
-            `(${totalItems})`;
-
-
-        // Empty bag
-
-        if (bag.size === 0) {
-
-            bagItems.innerHTML = `
-                <p class="empty-bag">
-                    Your bag is currently empty.
-                </p>
-            `;
-
-            subtotal.textContent = "—";
-
-            return;
-
-        }
-
-
-        // Clear previous items
-
-        bagItems.replaceChildren();
-
-
-        // Render each product
-
-        bag.forEach((product, productID) => {
-
-            const item = document.createElement("div");
-
-            item.className = "bag-item";
-
-
-            const information = document.createElement("div");
-
-
-            const name = document.createElement("h3");
-
-            name.textContent = product.name;
-
-
-            const price = document.createElement("p");
-
-            price.textContent = "Price not configured";
-
-
-            // Quantity controls
-
-            const controls = document.createElement("div");
-
-            controls.className = "quantity-controls";
-
-
-            const decrease = document.createElement("button");
-
-            decrease.type = "button";
-            decrease.textContent = "−";
-
-            decrease.setAttribute(
-                "aria-label",
-                `Decrease quantity of ${product.name}`
-            );
-
-            decrease.addEventListener("click", () => {
-
-                changeQuantity(productID, -1);
-
-            });
-
-
-            const quantity = document.createElement("span");
-
-            quantity.textContent = product.quantity;
-
-
-            const increase = document.createElement("button");
-
-            increase.type = "button";
-            increase.textContent = "+";
-
-            increase.setAttribute(
-                "aria-label",
-                `Increase quantity of ${product.name}`
-            );
-
-            increase.addEventListener("click", () => {
-
-                changeQuantity(productID, 1);
-
-            });
-
-
-            controls.append(
-                decrease,
-                quantity,
-                increase
-            );
-
-
-            // Remove button
-
-            const remove = document.createElement("button");
-
-            remove.type = "button";
-            remove.className = "remove-item";
-
-            remove.textContent = "REMOVE";
-
-            remove.setAttribute(
-                "aria-label",
-                `Remove ${product.name}`
-            );
-
-            remove.addEventListener("click", () => {
-
-                removeProduct(productID);
-
-            });
-
-
-            information.append(
-                name,
-                price,
-                controls
-            );
-
-            item.append(
-                information,
-                remove
-            );
-
-            bagItems.append(item);
-
-        });
-
-
-        // Prices have not been supplied.
-        // Never display an invented subtotal.
-
-        subtotal.textContent = "Set product prices";
-
-    }
-
-
-    // =================================
-    // EVENT LISTENERS
-    // =================================
-
-    document.querySelectorAll(".add-button").forEach(button => {
-
-        button.addEventListener("click", () => {
-
-            addProduct(button.dataset.product);
-
-        });
-
-    });
-
-
     openBagButton.addEventListener("click", openBag);
-
     closeBagButton.addEventListener("click", closeBag);
-
-    continueButton.addEventListener("click", closeBag);
-
     bagOverlay.addEventListener("click", closeBag);
 
 
-    // =================================
-    // KEYBOARD ACCESSIBILITY
-    // =================================
+    // Add Products
 
-    document.addEventListener("keydown", event => {
+    document.querySelectorAll(".product-action").forEach(button => {
 
-        if (bagPanel.hidden) return;
+        button.addEventListener("click", () => {
+
+            const productName = button.dataset.product;
+
+            const existingProduct = bag.find(
+                item => item.name === productName
+            );
+
+            if (existingProduct) {
+                existingProduct.quantity++;
+            } else {
+                bag.push({
+                    name: productName,
+                    quantity: 1
+                });
+            }
+
+            updateBag();
+
+            openBag();
+
+        });
+
+    });
 
 
-        // Escape closes bag
+    // Remove Products
 
-        if (event.key === "Escape") {
+    function removeProduct(productName) {
 
-            closeBag();
+        const index = bag.findIndex(
+            item => item.name === productName
+        );
+
+        if (index !== -1) {
+            bag.splice(index, 1);
+        }
+
+        updateBag();
+
+    }
+
+
+    // Update Shopping Bag
+
+    function updateBag() {
+
+        const totalItems = bag.reduce(
+            (total, item) => total + item.quantity,
+            0
+        );
+
+        bagCount.textContent = totalItems;
+        bagHeadingCount.textContent = `(${totalItems})`;
+
+        bagItemsContainer.innerHTML = "";
+
+        if (bag.length === 0) {
+
+            bagItemsContainer.innerHTML =
+                '<p class="empty-bag">Your bag is currently empty.</p>';
 
             return;
 
         }
 
+        bag.forEach(item => {
 
-        // Keep keyboard focus inside bag
+            const itemElement = document.createElement("div");
+            itemElement.className = "bag-item";
 
-        if (event.key === "Tab") {
+            const details = document.createElement("div");
 
-            const focusableElements = [
-                ...bagPanel.querySelectorAll(
-                    'button:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])'
-                )
-            ];
+            const name = document.createElement("h3");
+            name.textContent = item.name;
 
-            if (focusableElements.length === 0) return;
+            const quantity = document.createElement("p");
+            quantity.textContent = `Quantity: ${item.quantity}`;
 
-            const first = focusableElements[0];
+            details.appendChild(name);
+            details.appendChild(quantity);
 
-            const last =
-                focusableElements[focusableElements.length - 1];
+            const removeButton = document.createElement("button");
+            removeButton.className = "remove-item";
+            removeButton.textContent = "Remove";
+            removeButton.type = "button";
+
+            removeButton.addEventListener("click", () => {
+                removeProduct(item.name);
+            });
+
+            itemElement.appendChild(details);
+            itemElement.appendChild(removeButton);
+
+            bagItemsContainer.appendChild(itemElement);
+
+        });
+
+    }
 
 
-            if (
-                event.shiftKey &&
-                document.activeElement === first
-            ) {
+    // Keyboard Support
 
-                event.preventDefault();
+    document.addEventListener("keydown", event => {
 
-                last.focus();
+        if (event.key === "Escape") {
 
-            } else if (
-                !event.shiftKey &&
-                document.activeElement === last
-            ) {
-
-                event.preventDefault();
-
-                first.focus();
-
+            if (bagPanel.classList.contains("open")) {
+                closeBag();
             }
+
+            mainNav.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
 
         }
 
     });
 
 
-    // =================================
-    // INITIALIZE
-    // =================================
+    // Initial Bag State
 
-    renderBag();
+    updateBag();
 
 });
