@@ -1,374 +1,270 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0b0c0e">
-    <meta name="description" content="Vellero — premium electric mobility and modern technology.">
 
-    <title>VELLERO — Move With Intent</title>
+    <title>Vellero | Electric Mobility & Technology</title>
 
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+    <meta name="description" content="Discover Vellero — premium electric mobility and technology built around performance, innovation, and design.">
+
+    <!-- Vellero Favicon -->
+    <link rel="icon" type="image/png" href="./favicon.png">
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="./style.css">
 </head>
 
 <body>
 
-    <div class="announcement">
-        VELLERO TECH — THE NEXT CHAPTER IS IN DEVELOPMENT.
-        <a href="#story"> DISCOVER MORE →</a>
+    <!-- Announcement Bar -->
+    <div class="announcement-bar">
+        <p>THE FUTURE IS IN MOTION — VELLERO</p>
     </div>
 
+    <!-- Header -->
     <header class="header">
-        <a href="#" class="logo">
-            <span class="logo-symbol">V<span>E</span></span>
-            <span class="logo-text">VELLERO</span>
-        </a>
+        <div class="container nav-container">
 
-        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
-            <span></span>
-            <span></span>
-        </button>
+            <a href="#" class="logo">VELLERO<span>.</span></a>
 
-        <nav class="navigation" id="navigation">
-            <a href="#home">Home</a>
-            <a href="#collection">Collection</a>
-            <a href="#story">Our Story</a>
-            <a href="#contact">Contact</a>
-        </nav>
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+                ☰
+            </button>
 
-        <button class="bag-button" id="open-bag">
-            BAG <span id="bag-count">0</span>
-        </button>
+            <nav class="navigation" id="navigation">
+                <a href="#home">Home</a>
+                <a href="#collection">Collection</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <button class="bag-button" id="bagButton">
+                Bag (<span id="bagCount">0</span>)
+            </button>
+
+        </div>
     </header>
 
     <main>
 
-        <!-- HERO -->
-
+        <!-- Hero Section -->
         <section class="hero" id="home">
-
             <div class="hero-content">
-                <p class="eyebrow">VELLERO TECH / THE FUTURE OF MOBILITY</p>
 
-                <h1>
-                    MOVE WITH<br>
-                    <span>INTENT.</span>
-                </h1>
+                <p class="eyebrow">ENGINEERED FOR WHAT'S NEXT</p>
+
+                <h1>MOVE BEYOND<br>LIMITS.</h1>
 
                 <p class="hero-description">
                     A new perspective on electric mobility.
-                    Purposeful design, modern engineering,
-                    and technology built around movement.
+                    Designed for performance. Built for the future.
                 </p>
 
-                <div class="hero-buttons">
-                    <a href="#collection" class="button button-primary">
-                        EXPLORE VELLERO ↗
-                    </a>
+                <a href="#collection" class="primary-button">
+                    EXPLORE COLLECTION
+                </a>
 
-                    <a href="#story" class="button button-secondary">
-                        OUR DIRECTION →
-                    </a>
-                </div>
-
-                <p class="hero-caption">
-                    DESIGNED WITH PURPOSE. BUILT FOR WHAT'S NEXT.
-                </p>
             </div>
 
             <div class="hero-visual">
-                <div class="visual-grid"></div>
-                <div class="visual-circle circle-one"></div>
-                <div class="visual-circle circle-two"></div>
-
-                <div class="visual-center">
-                    <span>VE</span>
-                </div>
-
-                <div class="visual-label">
-                    <span>01 / FORM STUDY</span>
-                    <span>VELLERO TECH</span>
-                </div>
-
-                <span class="visual-side-text">DESIGNED TO MOVE FORWARD</span>
+                <div class="hero-shape"></div>
+                <span class="hero-label">VELLERO / 2027</span>
             </div>
-
-            <div class="hero-footer">
-                <span>01 — 03</span>
-                <span>DESIGN / ENGINEERING / MOTION</span>
-                <span>SCROLL TO EXPLORE ↓</span>
-            </div>
-
         </section>
 
-        <!-- BRAND STATEMENT -->
-
-        <section class="brand-strip">
-            <p>EVERY DETAIL HAS A PURPOSE.</p>
-            <span>✳</span>
-            <p>FORM FOLLOWS FUNCTION.</p>
-        </section>
-
-        <!-- COLLECTION -->
-
-        <section class="collection section" id="collection">
-
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">01 / THE COLLECTION</p>
-                    <h2>EXPLORE <span>VELLERO.</span></h2>
-                </div>
-
-                <p class="section-description">
-                    Explore the direction of Vellero.
-                    Product listings below are placeholders,
-                    not confirmed inventory.
-                </p>
-            </div>
-
-            <div class="filters">
-                <button class="filter active" data-filter="all" aria-pressed="true">ALL</button>
-                <button class="filter" data-filter="scooters" aria-pressed="false">SCOOTERS</button>
-                <button class="filter" data-filter="mobility" aria-pressed="false">MOBILITY</button>
-                <button class="filter" data-filter="accessories" aria-pressed="false">ACCESSORIES</button>
-            </div>
-
-            <div class="products">
-
-                <article class="product-card" data-category="scooters">
-
-                    <div class="product-image product-image-one">
-                        <div class="placeholder-art">VE<span>01</span></div>
-                        <span class="product-label">CONCEPT / PLACEHOLDER</span>
-                    </div>
-
-                    <div class="product-information">
-                        <div>
-                            <p class="product-category">ELECTRIC SCOOTERS</p>
-                            <h3>Product name goes here</h3>
-                        </div>
-                        <p class="price">PRICE TBA</p>
-                    </div>
-
-                    <p class="product-description">
-                        Replace with the actual product description and verified specifications.
-                    </p>
-
-                    <button class="add-button" data-product="ves">
-                        ADD TO DEMO BAG +
-                    </button>
-
-                    <p class="payment-status">PAYMENT NOT CONNECTED</p>
-
-                </article>
-
-                <article class="product-card" data-category="mobility">
-
-                    <div class="product-image product-image-two">
-                        <div class="placeholder-art">VE<span>02</span></div>
-                        <span class="product-label">CONCEPT / PLACEHOLDER</span>
-                    </div>
-
-                    <div class="product-information">
-                        <div>
-                            <p class="product-category">ELECTRIC MOBILITY</p>
-                            <h3>Product name goes here</h3>
-                        </div>
-                        <p class="price">PRICE TBA</p>
-                    </div>
-
-                    <p class="product-description">
-                        Add an approved product name, description, and confirmed specifications.
-                    </p>
-
-                    <button class="add-button" data-product="mobility">
-                        ADD TO DEMO BAG +
-                    </button>
-
-                    <p class="payment-status">PAYMENT NOT CONNECTED</p>
-
-                </article>
-
-                <article class="product-card" data-category="accessories">
-
-                    <div class="product-image product-image-three">
-                        <div class="placeholder-art">VE<span>03</span></div>
-                        <span class="product-label">CONCEPT / PLACEHOLDER</span>
-                    </div>
-
-                    <div class="product-information">
-                        <div>
-                            <p class="product-category">ACCESSORIES</p>
-                            <h3>Product name goes here</h3>
-                        </div>
-                        <p class="price">PRICE TBA</p>
-                    </div>
-
-                    <p class="product-description">
-                        Replace this sample with an actual Vellero accessory when available.
-                    </p>
-
-                    <button class="add-button" data-product="accessory">
-                        ADD TO DEMO BAG +
-                    </button>
-
-                    <p class="payment-status">PAYMENT NOT CONNECTED</p>
-
-                </article>
-
-            </div>
-
-            <p class="catalog-notice">
-                ✳ THESE ARE DESIGN PLACEHOLDERS, NOT PRODUCTS CURRENTLY AVAILABLE FOR PURCHASE.
-            </p>
-
-        </section>
-
-        <!-- BRAND STORY -->
-
-        <section class="story" id="story">
-
-            <div class="story-visual">
-                <div class="story-circle"></div>
-                <span>V / E</span>
-                <p>VELLERO / BRAND STUDY</p>
-            </div>
-
-            <div class="story-content">
-                <p class="eyebrow">02 / THE VELLERO DIRECTION</p>
+        <!-- Brand Statement -->
+        <section class="brand-statement">
+            <div class="container">
+                <p class="eyebrow">OUR PHILOSOPHY</p>
 
                 <h2>
-                    LESS NOISE.<br>
-                    <span>MORE INTENTION.</span>
+                    NOT JUST MOVEMENT.<br>
+                    <span>A NEW STANDARD.</span>
                 </h2>
+            </div>
+        </section>
 
-                <p>
-                    Vellero is being shaped around a simple idea:
-                    technology should feel purposeful.
-                </p>
+        <!-- Collection -->
+        <section class="collection section-padding" id="collection">
 
-                <p>
-                    Minimalist design, forward-thinking technology,
-                    and attention to the details that matter.
-                    Every element should have a reason to exist.
-                </p>
+            <div class="container">
 
-                <a href="#contact" class="story-link">
-                    DISCOVER VELLERO →
-                </a>
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">DISCOVER VELLERO</p>
+                        <h2>THE COLLECTION</h2>
+                    </div>
+
+                    <p>Explore the next generation of Vellero products.</p>
+                </div>
+
+                <!-- Filters -->
+                <div class="filter-buttons">
+                    <button class="filter-button active" data-filter="all">ALL</button>
+                    <button class="filter-button" data-filter="mobility">MOBILITY</button>
+                    <button class="filter-button" data-filter="technology">TECHNOLOGY</button>
+                    <button class="filter-button" data-filter="apparel">APPAREL</button>
+                </div>
+
+                <!-- Products -->
+                <div class="product-grid">
+
+                    <article class="product-card" data-category="mobility">
+                        <div class="product-image product-one">
+                            <span class="product-tag">COMING SOON</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>VES Series</h3>
+                            <p>Electric Mobility</p>
+                            <span class="product-price">COMING 2027</span>
+                            <button class="add-to-bag" data-product="VES Series">
+                                ADD TO BAG
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="technology">
+                        <div class="product-image product-two">
+                            <span class="product-tag">IN DEVELOPMENT</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Vellero Tech</h3>
+                            <p>Technology & Innovation</p>
+                            <span class="product-price">COMING SOON</span>
+                            <button class="add-to-bag" data-product="Vellero Tech">
+                                ADD TO BAG
+                            </button>
+                        </div>
+                    </article>
+
+                    <article class="product-card" data-category="apparel">
+                        <div class="product-image product-three">
+                            <span class="product-tag">COLLECTION</span>
+                        </div>
+
+                        <div class="product-info">
+                            <h3>Vellero Clothing</h3>
+                            <p>Everyday Essentials</p>
+                            <span class="product-price">COMING SOON</span>
+                            <button class="add-to-bag" data-product="Vellero Clothing">
+                                ADD TO BAG
+                            </button>
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="about section-padding" id="about">
+
+            <div class="container about-container">
+
+                <div class="about-visual">
+                    <span>V</span>
+                </div>
+
+                <div class="about-content">
+
+                    <p class="eyebrow">THE VELLERO IDENTITY</p>
+
+                    <h2>BUILT ON<br>VISION.</h2>
+
+                    <p>
+                        Vellero represents a forward-thinking approach
+                        to technology, mobility, and design.
+                    </p>
+
+                    <p>
+                        Our goal is to create products that combine
+                        functionality, performance, and a distinctive
+                        identity.
+                    </p>
+
+                    <a href="#contact" class="text-link">
+                        GET IN TOUCH →
+                    </a>
+
+                </div>
+
             </div>
 
         </section>
 
-        <!-- CONTACT -->
+        <!-- Contact -->
+        <section class="contact section-padding" id="contact">
 
-        <section class="contact section" id="contact">
+            <div class="container">
 
-            <div>
-                <p class="eyebrow">03 / CONTACT</p>
-                <h2>LET'S <span>TALK.</span></h2>
-            </div>
+                <p class="eyebrow">CONNECT WITH VELLERO</p>
 
-            <div class="contact-information">
+                <h2>LET'S MOVE<br>FORWARD.</h2>
+
                 <p>
-                    Questions, business enquiries, or information
-                    about the future of Vellero?
+                    For business inquiries, questions, or collaborations:
                 </p>
 
-                <a href="mailto:vellero.co@gmail.com">
-                    VELLERO.CO@GMAIL.COM ↗
+                <a href="mailto:vellero.co@gmail.com" class="contact-email">
+                    vellero.co@gmail.com
                 </a>
+
             </div>
 
         </section>
 
     </main>
 
-    <!-- FOOTER -->
+    <!-- Shopping Bag -->
+    <div class="bag-panel" id="bagPanel" aria-hidden="true">
 
+        <div class="bag-header">
+            <h2>YOUR BAG</h2>
+            <button id="closeBag" aria-label="Close shopping bag">×</button>
+        </div>
+
+        <div class="bag-items" id="bagItems">
+            <p>Your bag is currently empty.</p>
+        </div>
+
+        <div class="bag-footer">
+            <p>Prices and checkout will be available soon.</p>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
     <footer class="footer">
 
-        <div class="footer-main">
+        <div class="container footer-container">
 
-            <a href="#" class="logo">
-                <span class="logo-symbol">V<span>E</span></span>
-                <span class="logo-text">VELLERO</span>
-            </a>
-
-            <p>
-                MOVE WITH INTENT.<br>
-                DESIGNED FOR WHAT'S NEXT.
-            </p>
+            <div>
+                <a href="#" class="logo">VELLERO<span>.</span></a>
+                <p>ENGINEERED FOR WHAT'S NEXT.</p>
+            </div>
 
             <div class="footer-links">
+                <a href="#home">HOME</a>
                 <a href="#collection">COLLECTION</a>
-                <a href="#story">OUR STORY</a>
+                <a href="#about">ABOUT</a>
                 <a href="#contact">CONTACT</a>
             </div>
 
-        </div>
+            <p class="copyright">
+                © 2026 VELLERO. ALL RIGHTS RESERVED.
+            </p>
 
-        <div class="footer-bottom">
-            <span>© <span id="year"></span> VELLERO</span>
-
-            <div>
-                <a href="#contact">SHIPPING / RETURNS — ADD POLICY</a>
-                <a href="#contact">PRIVACY — ADD POLICY</a>
-                <a href="#contact">TERMS — ADD POLICY</a>
-            </div>
-
-            <span>PAYMENTS NOT CONNECTED</span>
         </div>
 
     </footer>
 
-    <!-- SHOPPING BAG -->
-
-    <div class="bag-overlay" id="bag-overlay" hidden></div>
-
-    <aside class="bag-panel" id="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bag-title" hidden>
-
-        <div class="bag-header">
-            <div>
-                <p class="eyebrow">YOUR SELECTION</p>
-                <h2 id="bag-title">YOUR BAG <span id="bag-heading-count">(0)</span></h2>
-            </div>
-
-            <button class="close-bag" id="close-bag" aria-label="Close shopping bag">
-                ×
-            </button>
-        </div>
-
-        <div class="bag-items" id="bag-items">
-            <p class="empty-bag">Your bag is currently empty.</p>
-        </div>
-
-        <div class="bag-bottom">
-
-            <div class="subtotal">
-                <span>SUBTOTAL</span>
-                <strong id="subtotal">—</strong>
-            </div>
-
-            <p class="bag-notice">
-                This is a demonstration shopping bag.
-                No orders or payments are processed.
-            </p>
-
-            <button class="checkout-button" disabled>
-                CHECKOUT NOT CONNECTED
-            </button>
-
-            <button class="continue-button" id="continue-shopping">
-                CONTINUE EXPLORING
-            </button>
-
-        </div>
-
-    </aside>
-
-    <div class="screen-reader" id="announcer" aria-live="polite"></div>
+    <!-- JavaScript -->
+    <script src="./script.js"></script>
 
 </body>
 </html>
