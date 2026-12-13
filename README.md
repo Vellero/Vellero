@@ -1,49 +1,56 @@
 
-# Vellero
+# Vellero Website
 
-The official Vellero website.
+Official Vellero website built with HTML, CSS and JavaScript.
 
-## Project structure
+## Website Structure
 
-- `index.html` — Main storefront
-- `contact.html` — Contact page
-- `style.css` — Shared website styling
-- `script.js` — Navigation, product filters, shopping bag, and contact form
-- `favicon.png` — Website icon
+```text
+Vellero/
+├── index.html
+├── contact.html
+├── custom-printing.html
+├── laser-services.html
+├── style.css
+├── script.js
+├── favicon.png
+└── README.md
+```
 
-## Technologies
+## Services
 
-- HTML
-- CSS
-- JavaScript
-- GitHub Pages
-- Formspree
-- Whop
+### 3D Printing
+Customers can submit STL, 3MF, or OBJ files and request a custom quote.
 
-## Contact form
+All requests require manual review before production or payment.
 
-The contact form uses Formspree.
+### Laser Cutting & Engraving
+Displayed as Coming Soon. Orders are not currently accepted.
 
-Endpoint configured in `script.js`:
+## Contact Form
 
-`https://formspree.io/f/xdezgaea`
+The contact form uses Formspree:
 
-Make sure the Formspree form is active and its email verification is complete.
+https://formspree.io/f/xdezgaea
 
-## Vhantom
+Confirm that the form is active and configured to send notifications to the correct email.
 
-The Vhantom product page is hosted on Whop:
+## File Uploads
+
+The 3D printing form uses Formspree file uploads.
+
+Confirm that your Formspree plan supports file uploads and that the feature is enabled before advertising customer uploads.
+
+The website currently validates one model file up to 25 MB in STL, 3MF, or OBJ format.
+
+## Checkout
+
+Vhantom checkout:
 
 https://whop.com/vellero/vhantom/
 
-The website's shopping bag is a browser-side product selection. Payment and checkout are handled separately through Whop.
+The website shopping experience is not a full multi-product payment system.
 
-## Deployment
+## Hosting
 
-The website is hosted through GitHub Pages.
-
-Repository:
-https://github.com/vellero/Vellero/
-
-Website:
-https://vellero.github.io/Vellero/
+Hosted using GitHub Pages.
