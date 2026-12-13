@@ -1,226 +1,164 @@
 
 document.addEventListener("DOMContentLoaded", () => {
-  const WHOP_URL = "https://whop.com/vellero/vhantom/";
-  const FORMSPREE_URL = "https://formspree.io/f/xdezgaea";
-
-  // Footer year
   const year = document.getElementById("year");
-  if (year) {
-    year.textContent = new Date().getFullYear();
-  }
+  if (year) year.textContent = new Date().getFullYear();
 
   // Mobile navigation
-  const menuToggle = document.getElementById("menu-toggle");
-  const navigation = document.getElementById("navigation");
+  const menuToggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".main-nav");
 
-  if (menuToggle && navigation) {
+  if (menuToggle && nav) {
     menuToggle.addEventListener("click", () => {
-      const isOpen = navigation.classList.toggle("active");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      const open = nav.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(open));
     });
 
-    navigation.querySelectorAll("a").forEach(link => {
+    nav.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
-        navigation.classList.remove("active");
+        nav.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
       });
     });
   }
 
-  // Product filters
+  // Collection filters
   const filterButtons = document.querySelectorAll(".filter-button");
   const productCards = document.querySelectorAll(".product-card");
 
   filterButtons.forEach(button => {
     button.addEventListener("click", () => {
-      const filter = button.dataset.filter;
-
       filterButtons.forEach(item => item.classList.remove("active"));
       button.classList.add("active");
 
+      const filter = button.dataset.filter;
+
       productCards.forEach(card => {
-        const category = card.dataset.category;
-        const visible = filter === "all" || category === filter;
-        card.classList.toggle("is-hidden", !visible);
+        card.hidden = filter !== "all" && card.dataset.category !== filter;
       });
     });
   });
 
-  // Shopping bag
-  const bagPanel = document.getElementById("bag-panel");
-  const bagOverlay = document.getElementById("bag-overlay");
-  const openBagButton = document.getElementById("open-bag");
-  const closeBagButton = document.getElementById("close-bag");
-  const continueShoppingButton = document.getElementById("continue-shopping");
-  const bagItemsContainer = document.getElementById("bag-items");
-  const bagCount = document.getElementById("bag-count");
-
-  let bag = [];
-
-  try {
-    bag = JSON.parse(localStorage.getItem("velleroBag")) || [];
-    if (!Array.isArray(bag)) bag = [];
-  } catch {
-    bag = [];
-  }
-
-  function saveBag() {
-    try {
-      localStorage.setItem("velleroBag", JSON.stringify(bag));
-    } catch {
-      // The bag still works for the current page session.
-    }
-  }
-
-  function updateBag() {
-    if (!bagItemsContainer || !bagCount) return;
-
-    const totalItems = bag.reduce((total, item) => total + item.quantity, 0);
-    bagCount.textContent = totalItems;
-
-    if (bag.length === 0) {
-      bagItemsContainer.innerHTML =
-        '<p class="empty-bag">Your bag is currently empty.</p>';
-      saveBag();
-      return;
-    }
-
-    bagItemsContainer.innerHTML = bag.map(item => `
-      <div class="bag-item">
-        <div>
-          <h3>${item.name}</h3>
-          <p>Quantity: ${item.quantity}</p>
-          <p>Pricing available on Whop</p>
-        </div>
-        <button class="remove-item" type="button" data-remove="${item.id}">
-          Remove
-        </button>
-      </div>
-    `).join("");
-
-    bagItemsContainer.querySelectorAll("[data-remove]").forEach(button => {
-      button.addEventListener("click", () => {
-        bag = bag.filter(item => item.id !== button.dataset.remove);
-        updateBag();
-      });
-    });
-
-    saveBag();
-  }
-
-  function openBag() {
-    if (!bagPanel || !bagOverlay) return;
-
-    bagPanel.classList.add("open");
-    bagPanel.setAttribute("aria-hidden", "false");
-    bagPanel.removeAttribute("inert");
-    bagOverlay.hidden = false;
-    document.body.classList.add("bag-open");
-
-    if (closeBagButton) closeBagButton.focus();
-  }
-
-  function closeBag() {
-    if (!bagPanel || !bagOverlay) return;
-
-    bagPanel.classList.remove("open");
-    bagPanel.setAttribute("aria-hidden", "true");
-    bagPanel.setAttribute("inert", "");
-    bagOverlay.hidden = true;
-    document.body.classList.remove("bag-open");
-
-    if (openBagButton) openBagButton.focus();
-  }
-
-  if (openBagButton) openBagButton.addEventListener("click", openBag);
-  if (closeBagButton) closeBagButton.addEventListener("click", closeBag);
-  if (continueShoppingButton) {
-    continueShoppingButton.addEventListener("click", closeBag);
-  }
-  if (bagOverlay) bagOverlay.addEventListener("click", closeBag);
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && bagPanel?.classList.contains("open")) {
-      closeBag();
-    }
-  });
-
-  // Add Vhantom to bag
-  document.querySelectorAll(".add-button").forEach(button => {
-    button.addEventListener("click", () => {
-      const productId = button.dataset.product;
-
-      if (productId !== "vhantom") return;
-
-      const existing = bag.find(item => item.id === productId);
-
-      if (existing) {
-        existing.quantity += 1;
-      } else {
-        bag.push({
-          id: "vhantom",
-          name: "Vhantom",
-          quantity: 1
-        });
-      }
-
-      updateBag();
-      openBag();
-    });
-  });
-
-  // Contact form
+  // Contact form submission
   const contactForm = document.getElementById("contact-form");
-  const submitButton = document.getElementById("submit-button");
-  const formStatus = document.getElementById("form-status");
 
-  if (contactForm && submitButton && formStatus) {
+  if (contactForm) {
     contactForm.addEventListener("submit", async event => {
       event.preventDefault();
 
-      if (!contactForm.reportValidity()) return;
+      const status = document.getElementById("contact-status");
+      const button = contactForm.querySelector('button[type="submit"]');
 
-      formStatus.className = "form-status";
-      formStatus.textContent = "";
-
-      const originalText = submitButton.textContent;
-      submitButton.disabled = true;
-      submitButton.textContent = "Sending...";
+      status.textContent = "Sending…";
+      button.disabled = true;
 
       try {
-        const response = await fetch(FORMSPREE_URL, {
+        const response = await fetch(contactForm.action, {
           method: "POST",
           body: new FormData(contactForm),
-          headers: {
-            Accept: "application/json"
-          }
+          headers: { "Accept": "application/json" }
+        });
+
+        if (!response.ok) throw new Error("Submission failed.");
+
+        contactForm.reset();
+        status.textContent = "Thank you. Your message has been submitted.";
+      } catch (error) {
+        status.textContent = "Message could not be sent. Please email vellero.co@gmail.com.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  // Display selected 3D model and validate its file type and size
+  const modelInput = document.getElementById("model-file");
+  const fileName = document.getElementById("file-name");
+
+  if (modelInput && fileName) {
+    modelInput.addEventListener("change", () => {
+      const file = modelInput.files && modelInput.files[0];
+
+      if (!file) {
+        fileName.textContent = "No file selected";
+        return;
+      }
+
+      const allowed = [".stl", ".3mf", ".obj"];
+      const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
+
+      if (!allowed.includes(extension)) {
+        modelInput.value = "";
+        fileName.textContent = "Unsupported file type. Choose STL, 3MF, or OBJ.";
+        return;
+      }
+
+      if (file.size > 25 * 1024 * 1024) {
+        modelInput.value = "";
+        fileName.textContent = "File is over 25 MB. Please choose a smaller file.";
+        return;
+      }
+
+      fileName.textContent =
+        `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+    });
+  }
+
+  // 3D printing quote request
+  const printForm = document.getElementById("print-form");
+
+  if (printForm) {
+    printForm.addEventListener("submit", async event => {
+      event.preventDefault();
+
+      const status = document.getElementById("print-status");
+      const button = document.getElementById("print-submit");
+      const file = modelInput && modelInput.files && modelInput.files[0];
+
+      if (!file) {
+        status.textContent = "Please select your 3D model file.";
+        return;
+      }
+
+      if (file.size > 25 * 1024 * 1024) {
+        status.textContent = "The selected file exceeds the 25 MB limit.";
+        return;
+      }
+
+      status.textContent = "Submitting your request…";
+      button.disabled = true;
+
+      try {
+        const response = await fetch(printForm.action, {
+          method: "POST",
+          body: new FormData(printForm),
+          headers: { "Accept": "application/json" }
         });
 
         const result = await response.json().catch(() => ({}));
 
-        if (response.ok) {
-          formStatus.className = "form-status success";
-          formStatus.textContent =
-            "Thank you. Your message has been sent to Vellero.";
+        if (!response.ok) {
+          const detail = result.errors
+            ? result.errors.map(item => item.message).join(" ")
+            : "The request could not be submitted.";
 
-          contactForm.reset();
-        } else {
-          const errors = result.errors?.map(error => error.message).join(", ");
-
-          throw new Error(
-            errors || "The form could not be submitted. Please try again."
-          );
+          throw new Error(detail);
         }
+
+        printForm.reset();
+
+        if (fileName) {
+          fileName.textContent = "No file selected";
+        }
+
+        status.textContent =
+          "Request received. Vellero will review the model and follow up with a quote.";
+
       } catch (error) {
-        formStatus.className = "form-status error";
-        formStatus.textContent =
-          error.message || "A connection error occurred. Please try again.";
+        status.textContent =
+          `${error.message} Check that file uploads are enabled for your Formspree form, or email vellero.co@gmail.com.`;
       } finally {
-        submitButton.disabled = false;
-        submitButton.textContent = originalText;
+        button.disabled = false;
       }
     });
   }
-
-  updateBag();
 });
