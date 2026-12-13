@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Request a custom 3D printing quote from Vellero.">
+  <title>Custom Manufacturing — Vellero</title>
+  <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="./index.html">VELLERO<span>.</span></a>
+  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
+  <nav class="main-nav" id="main-nav">
+    <a href="./index.html#collection">Collection</a>
+    <a class="nav-current" href="./custom-printing.html">Custom Manufacturing</a>
+    <a href="./index.html#story">Our Story</a>
+    <a href="./contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="inner-page">
+  <section class="page-hero">
+    <p class="eyebrow">VELLERO / CUSTOM MANUFACTURING</p>
+    <h1>From digital<br><em>to tangible.</em></h1>
+    <p>Custom manufacturing for ideas, components, prototypes, and objects made to your specifications.</p>
+  </section>
+
+  <section class="service-grid section-pad">
+    <article class="service-card">
+      <div class="service-card-top">
+        <span class="eyebrow">01 / ADDITIVE MANUFACTURING</span>
+        <span class="status-pill status-live">Available</span>
+      </div>
+      <div class="service-visual visual-print">
+        <span class="visual-lines"></span>
+        <span class="visual-letter">3D</span>
+      </div>
+      <h2>3D Printing</h2>
+      <p>Upload your model, select your preferences, and request a custom quote. Every model is reviewed before production.</p>
+      <a class="text-link" href="#print-request">Start a print request <span>↓</span></a>
+    </article>
+
+    <article class="service-card">
+      <div class="service-card-top">
+        <span class="eyebrow">02 / LASER PROCESSES</span>
+        <span class="status-pill status-soon">Coming Soon</span>
+      </div>
+      <div class="service-visual visual-laser">
+        <span class="laser-line"></span>
+        <span class="visual-letter">L / C</span>
+      </div>
+      <h2>Laser Cutting &amp; Engraving</h2>
+      <p>Precision cutting and engraving for selected sheet materials. This service is in development and is not accepting orders yet.</p>
+      <span class="text-link muted-link">Launching in the future</span>
+    </article>
+  </section>
+
+  <section class="request-section section-pad" id="print-request">
+    <div class="request-intro">
+      <p class="eyebrow">01 / 3D PRINTING REQUEST</p>
+      <h2>Let's make<br><em>your model.</em></h2>
+      <p>Share your model and requirements. This is a quote request, not a confirmed order. We will review your file, check printability, and follow up with a confirmed quote.</p>
+      <div class="request-note">
+        <strong>File requirements</strong>
+        <span>STL, 3MF, or OBJ · Maximum 25 MB · One model per request.</span>
+      </div>
+    </div>
+
+    <form class="form-card print-form" id="print-form" action="https://formspree.io/f/xdezgaea" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_subject" value="New Vellero 3D printing quote request">
+
+      <div class="form-section-title"><span>01</span><h3>Your details</h3></div>
+      <div class="form-two-col">
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+      </div>
+
+      <div class="form-section-title"><span>02</span><h3>Your model</h3></div>
+      <label class="upload-box" for="model-file">
+        <span class="upload-icon">↑</span>
+        <strong>Choose your 3D model</strong>
+        <span>STL, 3MF, or OBJ · Up to 25 MB</span>
+        <input id="model-file" type="file" name="model_file" accept=".stl,.3mf,.obj" required>
+        <span class="file-name" id="file-name">No file selected</span>
+      </label>
+
+      <div class="form-two-col">
+        <label>Material preference
+          <select name="material" required>
+            <option value="">Choose a material</option>
+            <option>PLA</option>
+            <option>PETG</option>
+            <option>ABS (subject to review)</option>
+            <option>TPU (subject to review)</option>
+            <option>Not sure — please advise</option>
+          </select>
+        </label>
+        <label>Color preference
+          <input type="text" name="color" placeholder="e.g. matte black, white">
+        </label>
+      </div>
+
+      <div class="form-two-col">
+        <label>Quantity
+          <input type="number" name="quantity" min="1" max="100" value="1" required>
+        </label>
+        <label>Quality preference
+          <select name="quality">
+            <option>Standard</option>
+            <option>Fine detail</option>
+            <option>Not sure — please advise</option>
+          </select>
+        </label>
+      </div>
+
+      <label>Approximate dimensions (optional)
+        <input type="text" name="dimensions" placeholder="e.g. 120 × 60 × 25 mm">
+      </label>
+
+      <label>Project details
+        <textarea name="project_details" rows="4" placeholder="What is the part for? Mention strength, fit, finish, or other requirements."></textarea>
+      </label>
+
+      <div class="honeypot" aria-hidden="true">
+        <label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      </div>
+
+      <label class="consent-line">
+        <input type="checkbox" name="quote_acknowledgement" value="Acknowledged" required>
+        <span>I understand this is a quote request. Production and payment only happen after Vellero reviews and confirms the quote.</span>
+      </label>
+
+      <button class="button button-dark" type="submit" id="print-submit">Submit quote request <span>↗</span></button>
+      <p class="form-status" id="print-status" role="status"></p>
+      <p class="form-footnote">Upload only files you own or have permission to use. Do not upload confidential or personal information.</p>
+    </form>
+  </section>
+
+  <section class="process-strip section-pad">
+    <p class="eyebrow">HOW IT WORKS</p>
+    <div class="process-steps">
+      <div><span>01</span><h3>Upload</h3><p>Send your model and requirements.</p></div>
+      <div><span>02</span><h3>Review</h3><p>We check the file, material, and feasibility.</p></div>
+      <div><span>03</span><h3>Quote</h3><p>We contact you with a confirmed price and timeline.</p></div>
+      <div><span>04</span><h3>Produce</h3><p>Production begins only after approval.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <a class="brand brand-footer" href="./index.html">VELLERO<span>.</span></a>
+  <p>Designed with intention.</p>
+  <div><a href="./index.html#collection">Collection</a><a href="./contact.html">Contact</a><a href="mailto:vellero.co@gmail.com">Email</a></div>
+  <small>© <span id="year"></span> Vellero. All rights reserved.</small>
+</footer>
+</body>
+</html>
