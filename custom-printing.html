@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <script src="./script.js" defer></script>
+  <script type="module" src="./model-viewer.js"></script>
 </head>
 <body>
 <header class="site-header">
@@ -73,8 +73,9 @@
       </div>
     </div>
 
-    <form class="form-card print-form" id="print-form" action="https://formspree.io/f/xdezgaea" method="POST" enctype="multipart/form-data">
+    <form class="form-card print-form" id="print-form" action="https://formspree.io/f/xwlbolyq" method="POST" enctype="multipart/form-data">
       <input type="hidden" name="_subject" value="New Vellero 3D printing quote request">
+      <input type="hidden" name="model_analysis" id="model-analysis-data">
 
       <div class="form-section-title"><span>01</span><h3>Your details</h3></div>
       <div class="form-two-col">
@@ -91,6 +92,75 @@
         <span class="file-name" id="file-name">No file selected</span>
       </label>
 
+      <section class="model-analysis" id="model-analysis" aria-live="polite">
+        <div class="analysis-heading">
+          <div>
+            <p class="eyebrow">VCM / MODEL ANALYSIS</p>
+            <h3>3D Model Preview</h3>
+          </div>
+          <span class="analysis-state" id="analysis-state">Waiting for model</span>
+        </div>
+
+        <div class="model-viewer" id="model-viewer">
+          <div class="viewer-placeholder" id="viewer-placeholder">
+            <span class="viewer-placeholder-mark">3D</span>
+            <p>Your model preview will appear here.</p>
+            <small>Drag to rotate · Scroll to zoom</small>
+          </div>
+        </div>
+
+        <p class="viewer-error" id="viewer-error" role="status"></p>
+
+        <div class="analysis-controls">
+          <label>Model file units
+            <select id="model-source-unit">
+              <option value="mm" selected>Millimeters (mm)</option>
+              <option value="cm">Centimeters (cm)</option>
+              <option value="in">Inches (in)</option>
+            </select>
+          </label>
+          <label>Display measurements in
+            <select id="model-display-unit">
+              <option value="mm" selected>Millimeters (mm)</option>
+              <option value="cm">Centimeters (cm)</option>
+              <option value="in">Inches (in)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="analysis-metrics" id="analysis-metrics">
+          <div><span>Width</span><strong id="model-width">—</strong></div>
+          <div><span>Depth</span><strong id="model-depth">—</strong></div>
+          <div><span>Height</span><strong id="model-height">—</strong></div>
+          <div><span>Surface area</span><strong id="model-area">—</strong></div>
+          <div><span>Mesh volume</span><strong id="model-volume">—</strong></div>
+        </div>
+
+        <div class="printer-check">
+          <div class="printer-check-heading">
+            <h4>Build-volume compatibility</h4>
+            <span>Basic bounding-box check</span>
+          </div>
+          <div class="printer-results">
+            <div class="printer-result">
+              <strong>Bambu Lab A1 mini</strong>
+              <span>180 × 180 × 180 mm</span>
+              <b id="a1-fit">Waiting for model</b>
+            </div>
+            <div class="printer-result">
+              <strong>Bambu Lab P1S</strong>
+              <span>256 × 256 × 256 mm</span>
+              <b id="p1s-fit">Waiting for model</b>
+            </div>
+          </div>
+        </div>
+
+        <p class="analysis-disclaimer">
+          Measurements are geometric estimates. STL and OBJ files usually do not contain reliable unit information, so confirm the file units. Volume may be unavailable for open or non-manifold meshes. Build-volume checks do not account for supports, orientation constraints, or print settings.
+        </p>
+      </section>
+
+      <div class="form-section-title"><span>03</span><h3>Print preferences</h3></div>
       <div class="form-two-col">
         <label>Material preference
           <select name="material" required>
@@ -121,7 +191,7 @@
       </div>
 
       <label>Approximate dimensions (optional)
-        <input type="text" name="dimensions" placeholder="e.g. 120 × 60 × 25 mm">
+        <input type="text" name="dimensions" id="dimensions-input" placeholder="Automatically filled after model analysis">
       </label>
 
       <label>Project details
