@@ -1,4 +1,3 @@
-
 document.addEventListener("DOMContentLoaded", () => {
   const year = document.getElementById("year");
   if (year) year.textContent = new Date().getFullYear();
@@ -11,12 +10,17 @@ document.addEventListener("DOMContentLoaded", () => {
     menuToggle.addEventListener("click", () => {
       const open = nav.classList.toggle("open");
       menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute(
+        "aria-label",
+        open ? "Close navigation" : "Open navigation"
+      );
     });
 
     nav.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         nav.classList.remove("open");
         menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation");
       });
     });
   }
@@ -27,137 +31,169 @@ document.addEventListener("DOMContentLoaded", () => {
 
   filterButtons.forEach(button => {
     button.addEventListener("click", () => {
+      const filter = button.dataset.filter;
+
       filterButtons.forEach(item => item.classList.remove("active"));
       button.classList.add("active");
 
-      const filter = button.dataset.filter;
-
       productCards.forEach(card => {
-        card.hidden = filter !== "all" && card.dataset.category !== filter;
+        const category = card.dataset.category;
+        card.hidden = filter !== "all" && category !== filter;
       });
     });
   });
 
-  // Contact form submission
+  // General contact form
   const contactForm = document.getElementById("contact-form");
 
   if (contactForm) {
     contactForm.addEventListener("submit", async event => {
       event.preventDefault();
 
-      const status = document.getElementById("contact-status");
-      const button = contactForm.querySelector('button[type="submit"]');
+      const button = contactForm.querySelector('[type="submit"]');
+      const status = contactForm.querySelector(".form-status");
 
-      status.textContent = "Sending…";
-      button.disabled = true;
+      if (button) button.disabled = true;
+      if (status) status.textContent = "Sending your message...";
 
       try {
         const response = await fetch(contactForm.action, {
           method: "POST",
           body: new FormData(contactForm),
-          headers: { "Accept": "application/json" }
+          headers: { Accept: "application/json" }
         });
 
-        if (!response.ok) throw new Error("Submission failed.");
+        if (!response.ok) throw new Error("Message could not be sent.");
 
+        if (status) status.textContent = "Thank you. Your message has been sent.";
         contactForm.reset();
-        status.textContent = "Thank you. Your message has been submitted.";
       } catch (error) {
-        status.textContent = "Message could not be sent. Please email vellero.co@gmail.com.";
+        if (status) {
+          status.textContent =
+            "Something went wrong. Please try again or email vellero.co@gmail.com.";
+        }
       } finally {
-        button.disabled = false;
+        if (button) button.disabled = false;
       }
     });
   }
 
-  // Display selected 3D model and validate its file type and size
-  const modelInput = document.getElementById("model-file");
+  // 3D printing quote form
+  const printForm = document.getElementById("print-form");
+  const modelFile = document.getElementById("model-file");
   const fileName = document.getElementById("file-name");
+  const printStatus = document.getElementById("print-status");
+  const printSubmit = document.getElementById("print-submit");
+  const analysisField = document.getElementById("model-analysis-data");
 
-  if (modelInput && fileName) {
-    modelInput.addEventListener("change", () => {
-      const file = modelInput.files && modelInput.files[0];
+  const allowedExtensions = ["stl", "3mf", "obj"];
+  const maxFileSize = 25 * 1024 * 1024;
+
+  if (modelFile) {
+    modelFile.addEventListener("change", () => {
+      const file = modelFile.files && modelFile.files[0];
 
       if (!file) {
-        fileName.textContent = "No file selected";
+        if (fileName) fileName.textContent = "No file selected";
+        if (analysisField) analysisField.value = "";
         return;
       }
 
-      const allowed = [".stl", ".3mf", ".obj"];
-      const extension = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
+      const extension = file.name.split(".").pop().toLowerCase();
 
-      if (!allowed.includes(extension)) {
-        modelInput.value = "";
-        fileName.textContent = "Unsupported file type. Choose STL, 3MF, or OBJ.";
+      if (!allowedExtensions.includes(extension)) {
+        alert("Please upload an STL, 3MF, or OBJ file.");
+        modelFile.value = "";
+        if (fileName) fileName.textContent = "No file selected";
+        if (analysisField) analysisField.value = "";
         return;
       }
 
-      if (file.size > 25 * 1024 * 1024) {
-        modelInput.value = "";
-        fileName.textContent = "File is over 25 MB. Please choose a smaller file.";
+      if (file.size > maxFileSize) {
+        alert("Your file is larger than 25 MB. Please choose a smaller file.");
+        modelFile.value = "";
+        if (fileName) fileName.textContent = "No file selected";
+        if (analysisField) analysisField.value = "";
         return;
       }
 
-      fileName.textContent =
-        `${file.name} · ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+      if (fileName) {
+        fileName.textContent =
+          `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+      }
+
+      if (analysisField) analysisField.value = "";
     });
   }
-
-  // 3D printing quote request
-  const printForm = document.getElementById("print-form");
 
   if (printForm) {
     printForm.addEventListener("submit", async event => {
       event.preventDefault();
 
-      const status = document.getElementById("print-status");
-      const button = document.getElementById("print-submit");
-      const file = modelInput && modelInput.files && modelInput.files[0];
+      if (!printForm.reportValidity()) return;
+
+      const file = modelFile?.files?.[0];
 
       if (!file) {
-        status.textContent = "Please select your 3D model file.";
+        if (printStatus) printStatus.textContent = "Please select a 3D model.";
         return;
       }
 
-      if (file.size > 25 * 1024 * 1024) {
-        status.textContent = "The selected file exceeds the 25 MB limit.";
+      if (!analysisField || !analysisField.value) {
+        if (printStatus) {
+          printStatus.textContent =
+            "Please wait for your 3D model to finish analyzing before submitting.";
+        }
         return;
       }
 
-      status.textContent = "Submitting your request…";
-      button.disabled = true;
+      if (printSubmit) {
+        printSubmit.disabled = true;
+        printSubmit.textContent = "Submitting request...";
+      }
+
+      if (printStatus) printStatus.textContent = "Sending your quote request...";
 
       try {
         const response = await fetch(printForm.action, {
           method: "POST",
           body: new FormData(printForm),
-          headers: { "Accept": "application/json" }
+          headers: { Accept: "application/json" }
         });
 
-        const result = await response.json().catch(() => ({}));
-
         if (!response.ok) {
-          const detail = result.errors
-            ? result.errors.map(item => item.message).join(" ")
-            : "The request could not be submitted.";
+          let message = "Your request could not be submitted.";
+          try {
+            const result = await response.json();
+            if (result.errors) {
+              message = result.errors.map(item => item.message).join(" ");
+            }
+          } catch (_) {}
+          throw new Error(message);
+        }
 
-          throw new Error(detail);
+        if (printStatus) {
+          printStatus.textContent =
+            "Your quote request has been submitted. Vellero will review your model and follow up.";
         }
 
         printForm.reset();
 
-        if (fileName) {
-          fileName.textContent = "No file selected";
-        }
+        if (fileName) fileName.textContent = "No file selected";
+        if (analysisField) analysisField.value = "";
 
-        status.textContent =
-          "Request received. Vellero will review the model and follow up with a quote.";
-
+        // Reset the 3D viewer after successful submission.
+        window.dispatchEvent(new Event("vcm-reset-model"));
       } catch (error) {
-        status.textContent =
-          `${error.message} Check that file uploads are enabled for your Formspree form, or email vellero.co@gmail.com.`;
+        if (printStatus) {
+          printStatus.textContent =
+            `${error.message} You can also contact vellero.co@gmail.com.`;
+        }
       } finally {
-        button.disabled = false;
+        if (printSubmit) {
+          printSubmit.disabled = false;
+          printSubmit.innerHTML = 'Submit quote request <span>↗</span>';
+        }
       }
     });
   }
