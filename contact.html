@@ -1,60 +1,102 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#121212">
   <title>Contact — Vellero</title>
   <link rel="icon" href="./favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./style.css">
   <script src="./script.js" defer></script>
 </head>
+
 <body>
-<header class="site-header">
-  <a class="brand" href="./index.html">VELLERO<span>.</span></a>
-  <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
-  <nav class="main-nav" id="main-nav">
-    <a href="./index.html#collection">Collection</a>
-    <a href="./custom-printing.html">Custom Manufacturing</a>
-    <a href="./index.html#story">Our Story</a>
-    <a class="nav-current" href="./contact.html">Contact</a>
-  </nav>
-</header>
+  <div class="announcement">VELLERO — ENQUIRIES & COLLABORATIONS</div>
 
-<main class="inner-page">
-  <section class="page-hero">
-    <p class="eyebrow">CONTACT / VELLERO</p>
-    <h1>Start a<br><em>conversation.</em></h1>
-    <p>Questions, ideas, or a project in mind? Send us a message.</p>
-  </section>
+  <header class="site-header">
+    <a class="wordmark" href="./index.html">VELLERO<span>®</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="main-nav" id="navigation">
+      <a href="./index.html#collection">Collection</a>
+      <a href="./custom-printing.html">Custom Manufacturing</a>
+      <a href="./index.html#about">Our Philosophy</a>
+      <a class="active" href="./contact.html">Contact</a>
+    </nav>
+    <a class="header-cta" href="mailto:vellero.co@gmail.com">Email Us <span>↗</span></a>
+  </header>
 
-  <section class="contact-layout section-pad">
-    <div class="contact-details">
-      <p class="eyebrow">GET IN TOUCH</p>
-      <h2>We'd like<br>to hear from you.</h2>
-      <p>For general questions and collaboration inquiries, use the form or email us directly.</p>
-      <a class="text-link" href="mailto:vellero.co@gmail.com">vellero.co@gmail.com ↗</a>
+  <main>
+    <section class="page-hero page-hero-dark contact-hero">
+      <p class="eyebrow eyebrow-light">VELLERO / CONTACT</p>
+      <h1>Start a<br><em>conversation.</em></h1>
+      <p>For questions, project inquiries, and collaborations.</p>
+    </section>
+
+    <section class="section contact-layout">
+      <div class="contact-copy">
+        <p class="eyebrow">GET IN TOUCH</p>
+        <h2>Good ideas<br>start <em>somewhere.</em></h2>
+        <p>
+          Tell us what you are working on. Whether it is a product
+          question or a custom manufacturing project, we would like
+          to hear about it.
+        </p>
+        <div class="contact-email">
+          <span>DIRECT EMAIL</span>
+          <a href="mailto:vellero.co@gmail.com">vellero.co@gmail.com ↗</a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm">
+        <div class="form-field">
+          <label for="contactName">YOUR NAME</label>
+          <input id="contactName" name="name" type="text" required placeholder="Your name">
+        </div>
+        <div class="form-field">
+          <label for="contactEmail">EMAIL ADDRESS</label>
+          <input id="contactEmail" name="email" type="email" required placeholder="you@example.com">
+        </div>
+        <div class="form-field">
+          <label for="contactSubject">SUBJECT</label>
+          <select id="contactSubject" name="subject" required>
+            <option value="">Choose a subject</option>
+            <option>General inquiry</option>
+            <option>Vellero Tech</option>
+            <option>Vhantom</option>
+            <option>Custom manufacturing</option>
+            <option>Partnership or collaboration</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="contactMessage">MESSAGE</label>
+          <textarea id="contactMessage" name="message" rows="6" required placeholder="Write your message..."></textarea>
+        </div>
+        <input type="hidden" name="_subject" value="New Vellero Website Inquiry">
+        <button class="button button-dark submit-button" type="submit">Send Message <span>↗</span></button>
+        <p id="contactStatus" class="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="wordmark wordmark-light" href="./index.html">VELLERO<span>®</span></a>
+      <p>BUILT WITH INTENTION.</p>
     </div>
-
-    <form class="form-card" id="contact-form" action="https://formspree.io/f/xdezgaea" method="POST">
-      <input type="hidden" name="_subject" value="New Vellero website inquiry">
-      <label>Your name<input type="text" name="name" autocomplete="name" required></label>
-      <label>Email address<input type="email" name="email" autocomplete="email" required></label>
-      <label>Subject<input type="text" name="subject" required></label>
-      <label>Message<textarea name="message" rows="5" required></textarea></label>
-      <div class="honeypot" aria-hidden="true"><label>Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
-      <button class="button button-dark" type="submit">Send message <span>↗</span></button>
-      <p class="form-status" id="contact-status" role="status"></p>
-    </form>
-  </section>
-</main>
-
-<footer class="site-footer">
-  <a class="brand brand-footer" href="./index.html">VELLERO<span>.</span></a>
-  <p>Designed with intention.</p>
-  <div><a href="./custom-printing.html">Custom Manufacturing</a><a href="./index.html#collection">Collection</a><a href="mailto:vellero.co@gmail.com">Email</a></div>
-  <small>© <span id="year"></span> Vellero. All rights reserved.</small>
-</footer>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> VELLERO. ALL RIGHTS RESERVED.</span>
+      <div>
+        <a href="./index.html">HOME</a>
+        <a href="./custom-printing.html">VCM</a>
+        <a href="mailto:vellero.co@gmail.com">EMAIL</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
