@@ -10,6 +10,7 @@
 
   <title>VCM — Vellero Custom Manufacturing</title>
 
+  <link rel="icon" type="image/png" href="./vcm-favicon.png">
   <link rel="stylesheet" href="style.css">
 
   <script src="script.js" defer></script>
@@ -31,13 +32,12 @@
 <header class="site-header">
   <a href="index.html" class="brand">VELLERO <span>®</span></a>
 
-  <button class="menu-toggle" id="menuToggle"
-    aria-label="Open navigation" aria-expanded="false">
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
     <span></span>
     <span></span>
   </button>
 
-  <nav class="main-nav" id="navigation">
+  <nav class="main-nav">
     <a href="index.html">Home</a>
     <a href="custom-printing.html">Custom Manufacturing</a>
     <a href="laser-services.html">Laser Services</a>
@@ -53,9 +53,7 @@
 
     <div class="vcm-hero-content">
 
-      <p class="eyebrow">
-        VCM / VELLERO CUSTOM MANUFACTURING
-      </p>
+      <p class="eyebrow">VCM / VELLERO CUSTOM MANUFACTURING</p>
 
       <h1>
         From digital design<br>
@@ -67,7 +65,7 @@
         custom 3D printing. Upload your design and request a quote.
       </p>
 
-      <a href="#quoteForm" class="vcm-hero-button">
+      <a href="#quote-section" class="vcm-hero-button">
         Explore Custom Manufacturing <span>↗</span>
       </a>
 
@@ -76,8 +74,8 @@
     <div class="vcm-hero-visual">
 
       <img
-        src="vcm-orbital-logo.png"
-        alt="VCM Vellero Custom Manufacturing metallic orbital logo"
+        src="./VCM.png"
+        alt="VCM — Vellero Custom Manufacturing metallic orbital logo"
       >
 
       <span class="vcm-hero-index">VCM / 001</span>
@@ -103,6 +101,7 @@
     <div class="service-grid">
 
       <article class="service-card">
+
         <div class="service-card-top">
           <p class="eyebrow">01 / AVAILABLE NOW</p>
           <span class="status-pill status-live">Available</span>
@@ -120,10 +119,12 @@
           manufacturing estimate.
         </p>
 
-        <a href="#quoteForm" class="text-link">Submit a design ↗</a>
+        <a href="#quote-section" class="text-link">Submit a design ↗</a>
+
       </article>
 
       <article class="service-card">
+
         <div class="service-card-top">
           <p class="eyebrow">02 / FUTURE SERVICE</p>
           <span class="status-pill status-soon">Coming Soon</span>
@@ -140,6 +141,7 @@
           Precision laser cutting and engraving services
           are currently in development.
         </p>
+
       </article>
 
     </div>
@@ -147,9 +149,9 @@
   </section>
 
 
-  <!-- CUSTOM MANUFACTURING FORM -->
+  <!-- PROJECT SUBMISSION -->
 
-  <section class="request-section section-pad" id="quoteForm">
+  <section class="request-section section-pad" id="quote-section">
 
     <div class="request-intro">
 
@@ -183,7 +185,7 @@
       enctype="multipart/form-data"
     >
 
-      <!-- UPLOAD -->
+      <!-- 01 UPLOAD -->
 
       <div class="form-section-title">
         <span>01</span>
@@ -215,7 +217,7 @@
       <p class="form-status" id="fileStatus" aria-live="polite"></p>
 
 
-      <!-- VIEWER -->
+      <!-- 02 MODEL VIEWER -->
 
       <div class="form-section-title">
         <span>02</span>
@@ -256,7 +258,7 @@
       >
 
 
-      <!-- MEASUREMENTS -->
+      <!-- 03 MEASUREMENTS -->
 
       <div class="form-section-title">
         <span>03</span>
@@ -321,7 +323,7 @@
       </div>
 
 
-      <!-- PROJECT DETAILS -->
+      <!-- 04 PROJECT SPECIFICATIONS -->
 
       <div class="form-section-title">
         <span>04</span>
@@ -342,7 +344,6 @@
 
         <label>
           Material preference
-
           <select name="material" required>
             <option value="">Select material</option>
             <option value="PLA">PLA</option>
@@ -366,7 +367,6 @@
 
         <label>
           Surface quality
-
           <select name="quality" required>
             <option value="">Select preference</option>
             <option value="Standard">Standard</option>
@@ -382,7 +382,6 @@
 
         <label class="form-field-full">
           Additional project details
-
           <textarea
             name="details"
             rows="5"
