@@ -1,568 +1,612 @@
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
-import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js";
-import { STLLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/STLLoader.js";
-import { OBJLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/OBJLoader.js";
-import { ThreeMFLoader } from "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/3MFLoader.js";
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { STLLoader } from "three/addons/loaders/STLLoader.js";
+import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+import { ThreeMFLoader } from "three/addons/loaders/3MFLoader.js";
 
-const fileInput = document.getElementById("model-file");
-const viewer = document.getElementById("model-viewer");
-const placeholder = document.getElementById("viewer-placeholder");
-const errorBox = document.getElementById("viewer-error");
-const stateLabel = document.getElementById("analysis-state");
+const viewer = document.getElementById("modelViewer");
+const fileInput = document.getElementById("modelFile");
+const fileName = document.getElementById("fileName");
+const placeholder = document.getElementById("viewerPlaceholder");
+const displayUnit = document.getElementById("displayUnit");
+const resetButton = document.getElementById("resetView");
+const quoteForm = document.getElementById("quoteForm");
+const quoteStatus = document.getElementById("quoteStatus");
+const submitButton = document.getElementById("quoteSubmit");
+const analysisField = document.getElementById("modelAnalysis");
 
-if (fileInput && viewer) {
-  const sourceUnit = document.getElementById("model-source-unit");
-  const displayUnit = document.getElementById("model-display-unit");
-  const analysisField = document.getElementById("model-analysis-data");
-  const dimensionsInput = document.getElementById("dimensions-input");
+const output = {
+  width: document.getElementById("model-width"),
+  depth: document.getElementById("model-depth"),
+  height: document.getElementById("model-height"),
+  area: document.getElementById("model-area"),
+  volume: document.getElementById("model-volume"),
+  maxVolume: document.getElementById("max-volume-fit")
+};
 
-  const output = {
-    width: document.getElementById("model-width"),
-    depth: document.getElementById("model-depth"),
-    height: document.getElementById("model-height"),
-    area: document.getElementById("model-area"),
-    volume: document.getElementById("model-volume"),
-    a1: document.getElementById("a1-fit"),
-    p1s: document.getElementById("p1s-fit")
-  };
+const MAX_FILE_SIZE = 25 * 1024 * 1024;
+const MAX_BUILD_DIMENSION_MM = 256;
 
-  const unitFactors = {
-    mm: 1,
-    cm: 10,
-    in: 25.4
-  };
+let scene;
+let camera;
+let renderer;
+let controls;
+let currentModel = null;
+let currentAnalysis = null;
+let animationFrame = null;
 
-  const displayFactors = {
-    mm: 1,
-    cm: 0.1,
-    in: 1 / 25.4
-  };
-
-  let scene;
-  let camera;
-  let renderer;
-  let controls;
-  let currentModel = null;
-  let currentAnalysis = null;
-  let resizeObserver = null;
-
-  function setStatus(message) {
-    if (stateLabel) stateLabel.textContent = message;
+function setStatus(message) {
+  if (quoteStatus) {
+    quoteStatus.textContent = message;
   }
+}
 
-  function setError(message) {
-    if (errorBox) errorBox.textContent = message || "";
+function clearMeasurements() {
+  Object.values(output).forEach((element) => {
+    if (element) {
+      element.textContent = "—";
+      delete element.dataset.fit;
+    }
+  });
+
+  currentAnalysis = null;
+
+  if (analysisField) {
+    analysisField.value = "";
   }
+}
 
-  function clearOutputs() {
-    Object.values(output).forEach(element => {
-      if (element) element.textContent = "—";
-    });
+function clearCurrentModel() {
+  if (!scene || !currentModel) return;
 
-    if (analysisField) analysisField.value = "";
-    if (dimensionsInput) dimensionsInput.value = "";
-    currentAnalysis = null;
-  }
+  scene.remove(currentModel);
 
-  function initializeViewer() {
-    if (renderer) return;
+  currentModel.traverse((object) => {
+    if (object.geometry) {
+      object.geometry.dispose();
+    }
 
-    scene = new THREE.Scene();
-    scene.background = new THREE.Color("#e8e5dc");
-
-    camera = new THREE.PerspectiveCamera(40, 1, 0.1, 10000);
-    camera.position.set(180, 150, 180);
-
-    renderer = new THREE.WebGLRenderer({
-      antialias: true,
-      alpha: false
-    });
-
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.setSize(viewer.clientWidth || 600, viewer.clientHeight || 360);
-    viewer.appendChild(renderer.domElement);
-
-    controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.06;
-    controls.minDistance = 5;
-    controls.maxDistance = 5000;
-
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x777767, 2));
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(150, 220, 160);
-    scene.add(keyLight);
-
-    const fillLight = new THREE.DirectionalLight(0xffffff, 1.1);
-    fillLight.position.set(-150, 80, -100);
-    scene.add(fillLight);
-
-    const grid = new THREE.GridHelper(200, 20, 0x99998b, 0xc8c5ba);
-    grid.position.y = -0.02;
-    scene.add(grid);
-
-    const animate = () => {
-      if (!renderer) return;
-      requestAnimationFrame(animate);
-      controls.update();
-      renderer.render(scene, camera);
-    };
-
-    animate();
-
-    resizeObserver = new ResizeObserver(() => {
-      if (!renderer || !camera) return;
-
-      const width = viewer.clientWidth;
-      const height = viewer.clientHeight;
-
-      if (!width || !height) return;
-
-      camera.aspect = width / height;
-      camera.updateProjectionMatrix();
-      renderer.setSize(width, height);
-    });
-
-    resizeObserver.observe(viewer);
-  }
-
-  function disposeModel() {
-    if (!currentModel || !scene) return;
-
-    scene.remove(currentModel);
-
-    currentModel.traverse(object => {
-      if (!object.isMesh) return;
-
-      if (object.geometry) object.geometry.dispose();
-
+    if (object.material) {
       const materials = Array.isArray(object.material)
         ? object.material
         : [object.material];
 
-      materials.forEach(material => {
-        if (!material) return;
+      materials.forEach((material) => {
         material.dispose();
       });
-    });
-
-    currentModel = null;
-  }
-
-  function resetModel() {
-    disposeModel();
-    clearOutputs();
-    setError("");
-    setStatus("Waiting for model");
-
-    if (placeholder) placeholder.style.display = "grid";
-
-    if (sourceUnit) sourceUnit.disabled = false;
-  }
-
-  function getUnitLabel() {
-    return displayUnit?.value || "mm";
-  }
-
-  function formatLength(valueInMm) {
-    const unit = getUnitLabel();
-    const converted = valueInMm * displayFactors[unit];
-
-    return `${converted.toFixed(2)} ${unit}`;
-  }
-
-  function formatArea(areaInMm2) {
-    const unit = getUnitLabel();
-    const factor = displayFactors[unit];
-
-    return `${(areaInMm2 * factor * factor).toFixed(2)} ${unit}²`;
-  }
-
-  function formatVolume(volumeInMm3) {
-    const unit = getUnitLabel();
-    const factor = displayFactors[unit];
-
-    return `${(volumeInMm3 * factor * factor * factor).toFixed(2)} ${unit}³`;
-  }
-
-  function getMeshes(root) {
-    const meshes = [];
-
-    root.updateMatrixWorld(true);
-
-    root.traverse(object => {
-      if (object.isMesh && object.geometry) {
-        meshes.push(object);
-      }
-    });
-
-    return meshes;
-  }
-
-  function analyzeModel(root) {
-    const meshes = getMeshes(root);
-
-    if (!meshes.length) {
-      throw new Error("No printable mesh geometry was found in this file.");
     }
+  });
 
-    const bounds = new THREE.Box3().setFromObject(root);
-    const size = new THREE.Vector3();
-    bounds.getSize(size);
+  currentModel = null;
+}
 
-    if (
-      !Number.isFinite(size.x) ||
-      !Number.isFinite(size.y) ||
-      !Number.isFinite(size.z) ||
-      size.x <= 0 ||
-      size.y <= 0 ||
-      size.z <= 0
-    ) {
-      throw new Error("The model has invalid or empty dimensions.");
-    }
+function initializeViewer() {
+  if (!viewer || renderer) return;
 
-    const box = new THREE.Box3().setFromObject(root);
-    const center = new THREE.Vector3();
-    box.getCenter(center);
+  scene = new THREE.Scene();
+  scene.background = new THREE.Color("#E3E2DE");
 
-    let surfaceArea = 0;
-    let signedVolume = 0;
-    let triangleCount = 0;
-    let edgeCounts = new Map();
+  camera = new THREE.PerspectiveCamera(
+    42,
+    viewer.clientWidth / viewer.clientHeight,
+    0.1,
+    100000
+  );
 
-    for (const mesh of meshes) {
-      const geometry = mesh.geometry.index
-        ? mesh.geometry.toNonIndexed()
-        : mesh.geometry.clone();
+  camera.position.set(180, 150, 180);
 
-      geometry.applyMatrix4(mesh.matrixWorld);
+  renderer = new THREE.WebGLRenderer({
+    antialias: true,
+    alpha: false
+  });
 
-      const positions = geometry.getAttribute("position");
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(viewer.clientWidth, viewer.clientHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-      if (!positions || positions.count < 3) {
-        geometry.dispose();
-        continue;
-      }
+  viewer.appendChild(renderer.domElement);
 
-      const a = new THREE.Vector3();
-      const b = new THREE.Vector3();
-      const c = new THREE.Vector3();
-      const ab = new THREE.Vector3();
-      const ac = new THREE.Vector3();
-      const cross = new THREE.Vector3();
+  const ambientLight = new THREE.HemisphereLight(
+    0xffffff,
+    0x77736d,
+    2.1
+  );
 
-      for (let i = 0; i + 2 < positions.count; i += 3) {
-        a.fromBufferAttribute(positions, i);
-        b.fromBufferAttribute(positions, i + 1);
-        c.fromBufferAttribute(positions, i + 2);
+  scene.add(ambientLight);
 
-        ab.subVectors(b, a);
-        ac.subVectors(c, a);
-        cross.crossVectors(ab, ac);
+  const keyLight = new THREE.DirectionalLight(0xffffff, 2.8);
+  keyLight.position.set(150, 250, 200);
+  scene.add(keyLight);
 
-        surfaceArea += cross.length() * 0.5;
+  const fillLight = new THREE.DirectionalLight(0xffffff, 1.2);
+  fillLight.position.set(-180, 80, -100);
+  scene.add(fillLight);
 
-        signedVolume += a.dot(new THREE.Vector3().crossVectors(b, c)) / 6;
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.07;
+  controls.minDistance = 10;
+  controls.maxDistance = 10000;
+  controls.target.set(0, 0, 0);
 
-        triangleCount++;
+  window.addEventListener("resize", resizeViewer);
 
-        const ids = [
-          `${positions.getX(i)},${positions.getY(i)},${positions.getZ(i)}`,
-          `${positions.getX(i + 1)},${positions.getY(i + 1)},${positions.getZ(i + 1)}`,
-          `${positions.getX(i + 2)},${positions.getY(i + 2)},${positions.getZ(i + 2)}`
-        ];
+  animate();
+}
 
-        for (const [start, end] of [
-          [ids[0], ids[1]],
-          [ids[1], ids[2]],
-          [ids[2], ids[0]]
-        ]) {
-          const edge = [start, end].sort().join("|");
-          edgeCounts.set(edge, (edgeCounts.get(edge) || 0) + 1);
-        }
-      }
+function animate() {
+  animationFrame = requestAnimationFrame(animate);
 
-      geometry.dispose();
-    }
-
-    const closedMesh =
-      edgeCounts.size > 0 &&
-      [...edgeCounts.values()].every(count => count === 2);
-
-    const volume = closedMesh ? Math.abs(signedVolume) : null;
-
-    return {
-      width: size.x,
-      depth: size.z,
-      height: size.y,
-      surfaceArea,
-      volume,
-      closedMesh,
-      triangleCount,
-      center: center.toArray()
-    };
-  }
-
-  function fitCheck(dimensions, printerSize) {
-    const sortedModel = [...dimensions].sort((a, b) => a - b);
-    const sortedPrinter = [...printerSize].sort((a, b) => a - b);
-
-    return sortedModel.every((dimension, index) => {
-      return dimension <= sortedPrinter[index];
-    });
-  }
-
-  function updateFitResults() {
-    if (!currentAnalysis) return;
-
-    const dimensions = [
-      currentAnalysis.width,
-      currentAnalysis.depth,
-      currentAnalysis.height
-    ];
-
-    const a1Fits = fitCheck(dimensions, [180, 180, 180]);
-    const p1sFits = fitCheck(dimensions, [256, 256, 256]);
-
-    if (output.a1) {
-      output.a1.textContent = a1Fits
-        ? "Fits by bounding box"
-        : "Exceeds build volume";
-      output.a1.dataset.fit = String(a1Fits);
-    }
-
-    if (output.p1s) {
-      output.p1s.textContent = p1sFits
-        ? "Fits by bounding box"
-        : "Exceeds build volume";
-      output.p1s.dataset.fit = String(p1sFits);
-    }
-  }
-
-  function updateMeasurements() {
-    if (!currentAnalysis) return;
-
-    if (output.width) {
-      output.width.textContent = formatLength(currentAnalysis.width);
-    }
-
-    if (output.depth) {
-      output.depth.textContent = formatLength(currentAnalysis.depth);
-    }
-
-    if (output.height) {
-      output.height.textContent = formatLength(currentAnalysis.height);
-    }
-
-    if (output.area) {
-      output.area.textContent = formatArea(currentAnalysis.surfaceArea);
-    }
-
-    if (output.volume) {
-      output.volume.textContent = currentAnalysis.volume === null
-        ? "Unavailable — mesh may be open"
-        : formatVolume(currentAnalysis.volume);
-    }
-
-    updateFitResults();
-
-    if (dimensionsInput) {
-      dimensionsInput.value =
-        `${formatLength(currentAnalysis.width)} × ` +
-        `${formatLength(currentAnalysis.depth)} × ` +
-        `${formatLength(currentAnalysis.height)}`;
-    }
-
-    if (analysisField) {
-      analysisField.value = JSON.stringify({
-        width_mm: Number(currentAnalysis.width.toFixed(3)),
-        depth_mm: Number(currentAnalysis.depth.toFixed(3)),
-        height_mm: Number(currentAnalysis.height.toFixed(3)),
-        surface_area_mm2: Number(currentAnalysis.surfaceArea.toFixed(3)),
-        volume_mm3: currentAnalysis.volume === null
-          ? null
-          : Number(currentAnalysis.volume.toFixed(3)),
-        volume_validity: currentAnalysis.closedMesh
-          ? "Mesh passed basic edge-closure check"
-          : "Volume not reported: mesh may be open or non-manifold",
-        triangle_count: currentAnalysis.triangleCount,
-        source_units: sourceUnit?.value || "mm",
-        display_units: getUnitLabel(),
-        a1_mini_basic_fit: fitCheck(
-          [currentAnalysis.width, currentAnalysis.depth, currentAnalysis.height],
-          [180, 180, 180]
-        ),
-        p1s_basic_fit: fitCheck(
-          [currentAnalysis.width, currentAnalysis.depth, currentAnalysis.height],
-          [256, 256, 256]
-        )
-      }, null, 2);
-    }
-  }
-
-  function centerAndScaleModel(root) {
-    const bounds = new THREE.Box3().setFromObject(root);
-    const center = new THREE.Vector3();
-    const size = new THREE.Vector3();
-
-    bounds.getCenter(center);
-    bounds.getSize(size);
-
-    root.position.sub(center);
-
-    const maxDimension = Math.max(size.x, size.y, size.z);
-    if (maxDimension > 0) {
-      const scale = 150 / maxDimension;
-      root.scale.multiplyScalar(scale);
-    }
-
-    root.updateMatrixWorld(true);
-
-    const centeredBounds = new THREE.Box3().setFromObject(root);
-    const centeredSize = new THREE.Vector3();
-    centeredBounds.getSize(centeredSize);
-
-    const maxCentered = Math.max(
-      centeredSize.x,
-      centeredSize.y,
-      centeredSize.z
-    );
-
-    camera.position.set(
-      maxCentered * 1.6,
-      maxCentered * 1.3,
-      maxCentered * 1.6
-    );
-
-    controls.target.set(0, 0, 0);
+  if (controls) {
     controls.update();
   }
 
-  function prepareModel(root) {
-    root.traverse(object => {
-      if (!object.isMesh) return;
+  if (renderer && scene && camera) {
+    renderer.render(scene, camera);
+  }
+}
 
-      object.material = new THREE.MeshStandardMaterial({
-        color: "#858879",
-        metalness: 0.18,
-        roughness: 0.48,
-        side: THREE.DoubleSide
-      });
+function resizeViewer() {
+  if (!renderer || !camera || !viewer) return;
 
-      if (object.geometry) {
-        object.geometry.computeVertexNormals();
-      }
-    });
+  const width = viewer.clientWidth;
+  const height = viewer.clientHeight;
 
-    return root;
+  if (!width || !height) return;
+
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(width, height);
+}
+
+function resetCamera() {
+  if (!currentModel || !camera || !controls) return;
+
+  const box = new THREE.Box3().setFromObject(currentModel);
+  const size = box.getSize(new THREE.Vector3());
+  const center = box.getCenter(new THREE.Vector3());
+
+  const maxDimension = Math.max(size.x, size.y, size.z) || 1;
+  const distance = maxDimension * 2.4;
+
+  controls.target.copy(center);
+
+  camera.position.set(
+    center.x + distance,
+    center.y + distance * 0.75,
+    center.z + distance
+  );
+
+  camera.near = Math.max(maxDimension / 1000, 0.01);
+  camera.far = Math.max(maxDimension * 100, 1000);
+  camera.updateProjectionMatrix();
+
+  controls.update();
+}
+
+function createModelMaterial() {
+  return new THREE.MeshStandardMaterial({
+    color: "#7C8288",
+    metalness: 0.48,
+    roughness: 0.36,
+    side: THREE.DoubleSide
+  });
+}
+
+function prepareModel(object) {
+  const material = createModelMaterial();
+
+  object.traverse((child) => {
+    if (!child.isMesh) return;
+
+    child.material = material.clone();
+
+    if (child.geometry) {
+      child.geometry.computeVertexNormals();
+    }
+
+    child.castShadow = true;
+    child.receiveShadow = true;
+  });
+
+  object.updateMatrixWorld(true);
+
+  const originalBox = new THREE.Box3().setFromObject(object);
+
+  if (originalBox.isEmpty()) {
+    throw new Error("This file does not contain usable 3D geometry.");
   }
 
-  async function loadModel(file) {
-    resetModel();
+  const center = originalBox.getCenter(new THREE.Vector3());
 
-    if (!file) return;
+  object.position.sub(center);
+  object.updateMatrixWorld(true);
 
-    const extension = file.name.split(".").pop().toLowerCase();
+  const finalBox = new THREE.Box3().setFromObject(object);
+  const size = finalBox.getSize(new THREE.Vector3());
 
-    if (!["stl", "obj", "3mf"].includes(extension)) {
-      setError("Unsupported file. Please use STL, OBJ, or 3MF.");
-      setStatus("Unsupported file");
+  if (
+    !Number.isFinite(size.x) ||
+    !Number.isFinite(size.y) ||
+    !Number.isFinite(size.z) ||
+    size.x <= 0 ||
+    size.y <= 0 ||
+    size.z <= 0
+  ) {
+    throw new Error("The model dimensions could not be calculated.");
+  }
+
+  return {
+    width: size.x,
+    depth: size.z,
+    height: size.y
+  };
+}
+
+function calculateGeometryMetrics(object) {
+  let surfaceArea = 0;
+  let signedVolume = 0;
+  let triangleCount = 0;
+
+  const a = new THREE.Vector3();
+  const b = new THREE.Vector3();
+  const c = new THREE.Vector3();
+
+  const cross = new THREE.Vector3();
+
+  object.updateMatrixWorld(true);
+
+  object.traverse((child) => {
+    if (!child.isMesh || !child.geometry) return;
+
+    const geometry = child.geometry;
+    const position = geometry.getAttribute("position");
+
+    if (!position) return;
+
+    const index = geometry.index;
+    const triangleTotal = index
+      ? index.count / 3
+      : position.count / 3;
+
+    for (let i = 0; i < triangleTotal; i++) {
+      const indexA = index ? index.getX(i * 3) : i * 3;
+      const indexB = index ? index.getX(i * 3 + 1) : i * 3 + 1;
+      const indexC = index ? index.getX(i * 3 + 2) : i * 3 + 2;
+
+      a.fromBufferAttribute(position, indexA);
+      b.fromBufferAttribute(position, indexB);
+      c.fromBufferAttribute(position, indexC);
+
+      a.applyMatrix4(child.matrixWorld);
+      b.applyMatrix4(child.matrixWorld);
+      c.applyMatrix4(child.matrixWorld);
+
+      const ab = new THREE.Vector3().subVectors(b, a);
+      const ac = new THREE.Vector3().subVectors(c, a);
+
+      cross.crossVectors(ab, ac);
+
+      surfaceArea += cross.length() / 2;
+
+      signedVolume += a.dot(
+        new THREE.Vector3().crossVectors(b, c)
+      ) / 6;
+
+      triangleCount++;
+    }
+  });
+
+  return {
+    surfaceArea,
+    estimatedVolume: Math.abs(signedVolume),
+    triangleCount
+  };
+}
+
+function convertLengthFromMM(value, unit) {
+  if (unit === "cm") return value / 10;
+  if (unit === "in") return value / 25.4;
+  return value;
+}
+
+function convertAreaFromMM(value, unit) {
+  if (unit === "cm") return value / 100;
+  if (unit === "in") return value / 645.16;
+  return value;
+}
+
+function convertVolumeFromMM(value, unit) {
+  if (unit === "cm") return value / 1000;
+  if (unit === "in") return value / 16387.064;
+  return value;
+}
+
+function formatNumber(value) {
+  if (!Number.isFinite(value)) return "—";
+
+  return new Intl.NumberFormat(undefined, {
+    maximumFractionDigits: 2
+  }).format(value);
+}
+
+function updateFitResults() {
+  if (!currentAnalysis) return;
+
+  const dimensions = [
+    currentAnalysis.width,
+    currentAnalysis.depth,
+    currentAnalysis.height
+  ];
+
+  const fits = dimensions.every(
+    (dimension) => dimension <= MAX_BUILD_DIMENSION_MM
+  );
+
+  if (output.maxVolume) {
+    output.maxVolume.textContent = fits
+      ? "Within maximum volume"
+      : "Exceeds maximum volume";
+
+    output.maxVolume.dataset.fit = String(fits);
+  }
+}
+
+function updateMeasurements() {
+  if (!currentAnalysis) return;
+
+  const unit = displayUnit?.value || "mm";
+
+  const width = convertLengthFromMM(currentAnalysis.width, unit);
+  const depth = convertLengthFromMM(currentAnalysis.depth, unit);
+  const height = convertLengthFromMM(currentAnalysis.height, unit);
+
+  const area = convertAreaFromMM(currentAnalysis.surfaceArea, unit);
+  const volume = convertVolumeFromMM(currentAnalysis.estimatedVolume, unit);
+
+  const areaUnit = unit === "mm" ? "mm²" : `${unit}²`;
+  const volumeUnit = unit === "mm" ? "mm³" : `${unit}³`;
+
+  output.width.textContent = `${formatNumber(width)} ${unit}`;
+  output.depth.textContent = `${formatNumber(depth)} ${unit}`;
+  output.height.textContent = `${formatNumber(height)} ${unit}`;
+
+  output.area.textContent =
+    `${formatNumber(area)} ${areaUnit}`;
+
+  output.volume.textContent =
+    currentAnalysis.estimatedVolume > 0
+      ? `~${formatNumber(volume)} ${volumeUnit}`
+      : "Unavailable";
+
+  updateFitResults();
+}
+
+function writeAnalysisToForm(file) {
+  if (!currentAnalysis || !analysisField) return;
+
+  const fits = [
+    currentAnalysis.width,
+    currentAnalysis.depth,
+    currentAnalysis.height
+  ].every((dimension) => dimension <= MAX_BUILD_DIMENSION_MM);
+
+  const analysis = {
+    filename: file.name,
+    file_type: file.name.split(".").pop().toLowerCase(),
+    source_unit_assumption: "mm",
+    width_mm: currentAnalysis.width,
+    depth_mm: currentAnalysis.depth,
+    height_mm: currentAnalysis.height,
+    surface_area_mm2: currentAnalysis.surfaceArea,
+    estimated_volume_mm3: currentAnalysis.estimatedVolume,
+    triangle_count: currentAnalysis.triangleCount,
+    max_build_volume_mm: "256 x 256 x 256",
+    within_max_build_volume: fits,
+    note: "Browser-side geometric estimate. Final manufacturing suitability and price require review."
+  };
+
+  analysisField.value = JSON.stringify(analysis);
+}
+
+async function loadModel(file) {
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  let object;
+
+  const buffer = await file.arrayBuffer();
+
+  if (extension === "stl") {
+    const loader = new STLLoader();
+    const geometry = loader.parse(buffer);
+
+    object = new THREE.Mesh(
+      geometry,
+      createModelMaterial()
+    );
+  } else if (extension === "obj") {
+    const loader = new OBJLoader();
+    const text = new TextDecoder().decode(buffer);
+
+    object = loader.parse(text);
+  } else if (extension === "3mf") {
+    const loader = new ThreeMFLoader();
+    object = loader.parse(buffer);
+  } else {
+    throw new Error("Please upload an STL, OBJ, or 3MF file.");
+  }
+
+  if (!object) {
+    throw new Error("The 3D model could not be loaded.");
+  }
+
+  return object;
+}
+
+async function handleFile(file) {
+  clearMeasurements();
+  clearCurrentModel();
+
+  if (placeholder) {
+    placeholder.style.display = "flex";
+    placeholder.querySelector("p").textContent = "LOADING MODEL";
+  }
+
+  if (!file) return;
+
+  if (file.size > MAX_FILE_SIZE) {
+    fileInput.value = "";
+    fileName.textContent = "File exceeds 25 MB.";
+    setStatus("Please select a file smaller than 25 MB.");
+    return;
+  }
+
+  const extension = file.name.split(".").pop().toLowerCase();
+
+  if (!["stl", "obj", "3mf"].includes(extension)) {
+    fileInput.value = "";
+    fileName.textContent = "Unsupported file type.";
+    setStatus("Supported formats are STL, OBJ, and 3MF.");
+    return;
+  }
+
+  fileName.textContent = file.name;
+  setStatus("Analyzing your model...");
+
+  try {
+    initializeViewer();
+
+    const object = await loadModel(file);
+    const dimensions = prepareModel(object);
+    const metrics = calculateGeometryMetrics(object);
+
+    currentAnalysis = {
+      ...dimensions,
+      surfaceArea: metrics.surfaceArea,
+      estimatedVolume: metrics.estimatedVolume,
+      triangleCount: metrics.triangleCount
+    };
+
+    currentModel = object;
+    scene.add(currentModel);
+
+    if (placeholder) {
+      placeholder.style.display = "none";
+    }
+
+    resetCamera();
+    updateMeasurements();
+    writeAnalysisToForm(file);
+
+    setStatus(
+      "Model loaded. Review the measurements and submit your project details when ready."
+    );
+  } catch (error) {
+    clearMeasurements();
+    clearCurrentModel();
+
+    if (placeholder) {
+      placeholder.style.display = "flex";
+      placeholder.querySelector("p").textContent = "MODEL COULD NOT BE LOADED";
+    }
+
+    setStatus(
+      error.message || "The model could not be analyzed. Please try another file."
+    );
+  }
+}
+
+if (fileInput) {
+  fileInput.addEventListener("change", (event) => {
+    const file = event.target.files?.[0];
+    handleFile(file);
+  });
+}
+
+if (displayUnit) {
+  displayUnit.addEventListener("change", updateMeasurements);
+}
+
+if (resetButton) {
+  resetButton.addEventListener("click", resetCamera);
+}
+
+if (quoteForm) {
+  quoteForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const file = fileInput?.files?.[0];
+
+    if (!file || !currentAnalysis || !analysisField?.value) {
+      setStatus("Please upload and successfully analyze a 3D model first.");
       return;
     }
 
-    if (file.size > 25 * 1024 * 1024) {
-      setError("The selected file is larger than 25 MB.");
-      setStatus("File too large");
+    const consent = document.getElementById("accuracyConsent");
+
+    if (!consent?.checked) {
+      setStatus("Please confirm that your model dimensions are correct.");
       return;
     }
 
-    setStatus("Analyzing model...");
-    setError("");
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+    setStatus("Sending your quote request...");
 
     try {
-      initializeViewer();
+      const response = await fetch("https://formspree.io/f/xwlbolyq", {
+        method: "POST",
+        body: new FormData(quoteForm),
+        headers: {
+          Accept: "application/json"
+        }
+      });
 
-      let model;
-
-      if (extension === "stl") {
-        const loader = new STLLoader();
-        const buffer = await file.arrayBuffer();
-        const geometry = loader.parse(buffer);
-
-        model = new THREE.Mesh(
-          geometry,
-          new THREE.MeshStandardMaterial({
-            color: "#858879",
-            metalness: 0.18,
-            roughness: 0.48
-          })
-        );
-      } else if (extension === "obj") {
-        const loader = new OBJLoader();
-        const text = await file.text();
-        model = loader.parse(text);
-      } else {
-        const loader = new ThreeMFLoader();
-        const buffer = await file.arrayBuffer();
-        model = loader.parse(buffer);
+      if (!response.ok) {
+        throw new Error("Your request could not be submitted.");
       }
 
-      prepareModel(model);
+      quoteForm.reset();
+      fileName.textContent = "No file selected";
 
-      // STL and OBJ coordinates have no dependable unit metadata.
-      // The customer-selected source unit is interpreted as millimeters,
-      // then converted to the internal millimeter measurement scale.
-      const sourceFactor = unitFactors[sourceUnit?.value || "mm"];
-      model.scale.multiplyScalar(sourceFactor);
-      model.updateMatrixWorld(true);
+      clearMeasurements();
+      clearCurrentModel();
 
-      const analysis = analyzeModel(model);
+      if (placeholder) {
+        placeholder.style.display = "flex";
+        placeholder.querySelector("p").textContent = "YOUR MODEL WILL APPEAR HERE";
+      }
 
-      currentAnalysis = analysis;
-      currentModel = model;
-
-      scene.add(model);
-      centerAndScaleModel(model);
-
-      if (placeholder) placeholder.style.display = "none";
-
-      updateMeasurements();
-      setStatus("Analysis complete");
-    } catch (error) {
-      console.error("VCM model analysis error:", error);
-      disposeModel();
-      clearOutputs();
-
-      setStatus("Could not analyze model");
-      setError(
-        "The file could not be previewed. Check that it is a valid STL, OBJ, or 3MF file and try again."
+      setStatus(
+        "Your request has been submitted. VCM will review your project and follow up."
       );
-
-      if (placeholder) placeholder.style.display = "grid";
+    } catch (error) {
+      setStatus(
+        "Submission failed. Please try again or contact vellero.co@gmail.com."
+      );
+    } finally {
+      submitButton.disabled = false;
+      submitButton.innerHTML = "Submit Quote Request <span>↗</span>";
     }
+  });
+}
+
+window.addEventListener("beforeunload", () => {
+  if (animationFrame) {
+    cancelAnimationFrame(animationFrame);
   }
 
-  fileInput.addEventListener("change", () => {
-    const file = fileInput.files?.[0];
-    loadModel(file);
-  });
+  if (controls) {
+    controls.dispose();
+  }
 
-  displayUnit?.addEventListener("change", updateMeasurements);
+  if (renderer) {
+    renderer.dispose();
+  }
 
-  sourceUnit?.addEventListener("change", () => {
-    const file = fileInput.files?.[0];
-    if (file) loadModel(file);
-  });
-
-  window.addEventListener("vcm-reset-model", () => {
-    fileInput.value = "";
-    resetModel();
-  });
-
-  window.addEventListener("beforeunload", () => {
-    if (resizeObserver) resizeObserver.disconnect();
+  clearCurrentModel();
+});
     disposeModel();
     if (renderer) renderer.dispose();
   });
