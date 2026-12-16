@@ -2250,4 +2250,7 @@ h2 em {
     align-items: flex-start;
     flex-direction: column;
   }
-}
+   /* VCM project introduction spacing */
+   .request-intro {
+     padding-left: clamp(24px, 3vw, 50px);
+  }
