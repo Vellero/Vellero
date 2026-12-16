@@ -2254,3 +2254,69 @@ h2 em {
    .request-intro {
      padding-left: clamp(24px, 3vw, 50px);
   }
+  
+/* =====================================
+   VELLERO — VHANTOM HERO PHOTOGRAPHY
+   ===================================== */
+
+.hero-art-photo {
+  position: relative;
+  min-height: 490px;
+  height: 100%;
+  overflow: hidden;
+  background: #D9C9B7;
+  isolation: isolate;
+}
+
+.hero-art-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  z-index: -1;
+}
+
+.hero-art-photo::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(25, 20, 15, 0.18)
+  );
+  pointer-events: none;
+}
+
+.hero-art-photo .hero-art-caption {
+  z-index: 2;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 900px) {
+  .hero-art-photo {
+    min-height: 390px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-art-photo {
+    min-height: 300px;
+  }
+
+  .hero-art-photo img {
+    object-position: center;
+  }
+
+  .hero-art-photo .hero-art-caption {
+    right: 12px;
+    left: 12px;
+    bottom: 14px;
+    font-size: 7px;
+  }
+}
+
