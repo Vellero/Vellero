@@ -2274,10 +2274,11 @@ h2 em {
   width: 100%;
   height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
-  z-index: -1;
+  z-index: 0;
 }
+
 
 .hero-art-photo::after {
   content: "";
