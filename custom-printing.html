@@ -5,18 +5,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#121212">
-
-  <meta
-    name="description"
-    content="VCM — Vellero Custom Manufacturing. Custom 3D printing and precision manufacturing."
-  >
+  <meta name="description" content="VCM — Vellero Custom Manufacturing. Custom 3D printing and precision manufacturing.">
 
   <title>VCM — Vellero Custom Manufacturing</title>
 
   <link rel="icon" type="image/png" href="./VCM.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="./style.css">
 
-  <script src="script.js" defer></script>
+  <script src="./script.js" defer></script>
 
   <script type="importmap">
   {
@@ -27,570 +23,512 @@
   }
   </script>
 
-  <script type="module" src="model-viewer.js"></script>
+  <script type="module" src="./model-viewer.js"></script>
 </head>
 
 <body>
 
-  <!-- HEADER -->
+<header class="site-header">
+  <a href="./index.html" class="brand">VELLERO <span>®</span></a>
 
-  <header class="site-header">
+  <button class="menu-toggle" id="menuToggle"
+    aria-label="Toggle navigation" aria-expanded="false">
+    <span></span>
+    <span></span>
+  </button>
 
-    <a href="index.html" class="brand">
-      VELLERO <span>®</span>
-    </a>
+  <nav class="main-nav" id="navigation">
+    <a href="./index.html">Home</a>
+    <a href="./custom-printing.html">Custom Manufacturing</a>
+    <a href="./laser-services.html">Laser Services</a>
+    <a href="./contact.html">Contact</a>
+  </nav>
+</header>
 
-    <button
-      class="menu-toggle"
-      id="menuToggle"
-      aria-label="Toggle navigation"
-      aria-expanded="false"
-    >
-      <span></span>
-      <span></span>
-    </button>
+<main>
 
-    <nav class="main-nav" id="navigation">
-      <a href="index.html">Home</a>
-      <a href="custom-printing.html">Custom Manufacturing</a>
-      <a href="laser-services.html">Laser Services</a>
-      <a href="contact.html">Contact</a>
-    </nav>
+  <!-- HERO -->
 
-  </header>
+  <section class="vcm-hero">
 
+    <div class="vcm-hero-content">
+      <p class="eyebrow">VCM / VELLERO CUSTOM MANUFACTURING</p>
 
-  <main>
+      <h1>
+        From digital design<br>
+        to <em>physical form.</em>
+      </h1>
 
-    <!-- VCM HERO -->
+      <p class="vcm-hero-description">
+        Turn your digital designs into physical parts through
+        custom 3D printing. Upload your model and request a
+        manufacturing estimate.
+      </p>
 
-    <section class="vcm-hero">
+      <a href="#quote-section" class="vcm-hero-button">
+        Start your project <span>↗</span>
+      </a>
 
-      <div class="vcm-hero-content">
-
-        <p class="eyebrow">
-          VCM / VELLERO CUSTOM MANUFACTURING
-        </p>
-
-        <h1>
-          From digital design<br>
-          to <em>physical form.</em>
-        </h1>
-
-        <p class="vcm-hero-description">
-          Turn your digital models into physical parts through
-          custom 3D printing. Upload your design and request a quote.
-        </p>
-
-        <a href="#quote-section" class="vcm-hero-button">
-          Explore Custom Manufacturing <span>↗</span>
-        </a>
-
+      <div class="vcm-hero-meta">
+        <span>01 / DIGITAL DESIGN</span>
+        <span>02 / PHYSICAL CREATION</span>
       </div>
+    </div>
+
+    <div class="vcm-hero-visual">
+      <img src="./VCM.png"
+        alt="VCM — Vellero Custom Manufacturing">
+
+      <span class="vcm-hero-index">VCM / 001</span>
+    </div>
+
+  </section>
 
 
-      <div class="vcm-hero-visual">
+  <!-- SERVICES -->
 
-        <!-- VCM LOGO -->
+  <section class="vcm-services section-pad">
 
-        <img
-          src="./VCM.png"
-          alt="VCM — Vellero Custom Manufacturing metallic orbital logo"
-        >
+    <div class="vcm-section-heading">
+      <p class="eyebrow">OUR CAPABILITIES</p>
+      <h2>Manufacturing <em>services.</em></h2>
+      <p>
+        Thoughtful manufacturing solutions for digital designs
+        and physical products.
+      </p>
+    </div>
 
-        <span class="vcm-hero-index">VCM / 001</span>
+    <div class="service-grid">
 
-      </div>
-
-    </section>
-
-
-    <!-- SERVICES -->
-
-    <section class="vcm-services section-pad">
-
-      <div class="vcm-section-heading">
-
-        <p class="eyebrow">OUR CAPABILITIES</p>
-
-        <h2>
-          Manufacturing <em>services.</em>
-        </h2>
-
-        <p>
-          Practical manufacturing solutions for digital designs
-          and physical products.
-        </p>
-
-      </div>
-
-
-      <div class="service-grid">
-
-        <!-- 3D PRINTING -->
-
-        <article class="service-card">
-
-          <div class="service-card-top">
-            <p class="eyebrow">01 / AVAILABLE NOW</p>
-            <span class="status-pill status-live">Available</span>
-          </div>
-
-          <div class="service-visual">
-            <span class="visual-letter">3D</span>
-            <div class="visual-lines"></div>
-          </div>
-
-          <h3>Custom 3D Printing</h3>
-
-          <p>
-            Submit your own 3D design and request a custom
-            manufacturing estimate.
-          </p>
-
-          <a href="#quote-section" class="text-link">
-            Submit a design ↗
-          </a>
-
-        </article>
-
-
-        <!-- LASER SERVICES -->
-
-        <article class="service-card">
-
-          <div class="service-card-top">
-            <p class="eyebrow">02 / FUTURE SERVICE</p>
-            <span class="status-pill status-soon">Coming Soon</span>
-          </div>
-
-          <div class="service-visual visual-laser">
-            <span class="visual-letter">VCM</span>
-            <div class="laser-line"></div>
-          </div>
-
-          <h3>Laser Cutting &amp; Engraving</h3>
-
-          <p>
-            Precision laser cutting and engraving services
-            are currently in development.
-          </p>
-
-        </article>
-
-      </div>
-
-    </section>
-
-
-    <!-- PROJECT SUBMISSION -->
-
-    <section
-      class="request-section section-pad"
-      id="quote-section"
-    >
-
-      <div class="request-intro">
-
-        <p class="eyebrow">VCM / PROJECT SUBMISSION</p>
-
-        <h2>
-          Configure your<br>
-          <em>project.</em>
-        </h2>
-
-        <p>
-          Upload your 3D model, inspect its measurements,
-          select your manufacturing preferences, and submit
-          a quote request.
-        </p>
-
-        <div class="request-note">
-
-          <strong>SUPPORTED FORMATS</strong>
-          <span>STL / OBJ / 3MF</span>
-
-          <strong>MAXIMUM UPLOAD SIZE</strong>
-          <span>25 MB</span>
-
-          <strong>AVAILABLE SERVICE</strong>
-          <span>Custom 3D printing</span>
-
+      <article class="service-card">
+        <div class="service-card-top">
+          <p class="eyebrow">01 / AVAILABLE NOW</p>
+          <span class="status-pill status-live">Available</span>
         </div>
 
+        <div class="service-visual">
+          <span class="visual-letter">3D</span>
+          <div class="visual-lines"></div>
+        </div>
+
+        <h3>Custom 3D Printing</h3>
+        <p>
+          Submit your own 3D design and request a custom
+          manufacturing estimate.
+        </p>
+
+        <a href="#quote-section" class="text-link">
+          Submit a design ↗
+        </a>
+      </article>
+
+      <article class="service-card">
+        <div class="service-card-top">
+          <p class="eyebrow">02 / FUTURE SERVICE</p>
+          <span class="status-pill status-soon">Coming Soon</span>
+        </div>
+
+        <div class="service-visual visual-laser">
+          <span class="visual-letter">VCM</span>
+          <div class="laser-line"></div>
+        </div>
+
+        <h3>Laser Cutting & Engraving</h3>
+        <p>
+          Precision laser cutting and engraving services
+          are currently in development.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- PROJECT PROCESS -->
+
+  <section class="vcm-process-section">
+
+    <div class="vcm-process-heading">
+      <div>
+        <p class="eyebrow">THE VCM PROCESS</p>
+        <h2>From upload to <em>creation.</em></h2>
       </div>
 
+      <p>
+        A straightforward process designed to turn your
+        digital model into a physical product.
+      </p>
+    </div>
 
-      <!-- QUOTE FORM -->
+    <div class="vcm-process-grid">
 
-      <form
-        id="quoteForm"
-        class="form-card"
-        enctype="multipart/form-data"
+      <article class="vcm-process-step">
+        <span>01</span>
+        <h3>Upload</h3>
+        <p>Submit your 3D model.</p>
+      </article>
+
+      <article class="vcm-process-step">
+        <span>02</span>
+        <h3>Analyze</h3>
+        <p>Review your model measurements.</p>
+      </article>
+
+      <article class="vcm-process-step">
+        <span>03</span>
+        <h3>Review</h3>
+        <p>VCM reviews your project.</p>
+      </article>
+
+      <article class="vcm-process-step">
+        <span>04</span>
+        <h3>Quote</h3>
+        <p>Receive a manufacturing estimate.</p>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- PROJECT CONFIGURATOR -->
+
+  <section class="vcm-configurator" id="quote-section">
+
+    <div class="vcm-configurator-heading">
+      <div>
+        <p class="eyebrow">VCM / PROJECT SUBMISSION</p>
+        <h2>Configure your <em>project.</em></h2>
+      </div>
+
+      <p>
+        Upload your design, inspect the model, and provide
+        your manufacturing preferences.
+      </p>
+    </div>
+
+
+    <form id="quoteForm" class="vcm-quote-form"
+      enctype="multipart/form-data">
+
+      <!-- MODEL UPLOAD -->
+
+      <div class="vcm-form-heading">
+        <span>01</span>
+        <div>
+          <h3>Upload your design</h3>
+          <p>Choose a model from your device.</p>
+        </div>
+      </div>
+
+      <label class="vcm-upload-box" for="modelFile">
+
+        <span class="vcm-upload-symbol">＋</span>
+
+        <strong>Drop your 3D model here</strong>
+
+        <span class="vcm-upload-description">
+          Or browse files from your device
+        </span>
+
+        <span class="vcm-upload-formats">
+          STL &nbsp; / &nbsp; OBJ &nbsp; / &nbsp; 3MF
+          <span>MAXIMUM 25 MB</span>
+        </span>
+
+        <span class="file-name" id="fileName">
+          No file selected
+        </span>
+
+      </label>
+
+      <input
+        type="file"
+        id="modelFile"
+        name="model_file"
+        accept=".stl,.obj,.3mf"
+        required
       >
 
-        <!-- 01 UPLOAD -->
-
-        <div class="form-section-title">
-          <span>01</span>
-          <h3>Upload your design</h3>
-        </div>
-
-        <label class="upload-box" for="modelFile">
-
-          <span class="upload-icon">＋</span>
-
-          <strong>Select your 3D model</strong>
-
-          <span>STL, OBJ, or 3MF · Maximum 25 MB</span>
-
-          <span class="file-name" id="fileName">
-            No file selected
-          </span>
-
-        </label>
-
-        <input
-          type="file"
-          id="modelFile"
-          name="model_file"
-          accept=".stl,.obj,.3mf"
-          required
-        >
-
-        <p
-          class="form-status"
-          id="fileStatus"
-          aria-live="polite"
-        ></p>
+      <p class="form-status" id="fileStatus" aria-live="polite"></p>
 
 
-        <!-- 02 MODEL VIEWER -->
+      <!-- 3D MODEL VIEWER -->
 
-        <div class="form-section-title">
-          <span>02</span>
+      <div class="vcm-form-heading vcm-viewer-heading">
+        <span>02</span>
+        <div>
           <h3>3D model preview</h3>
+          <p>Inspect your design before submitting.</p>
         </div>
+      </div>
 
-        <div class="viewer-panel">
+      <div class="vcm-viewer-shell">
 
-          <div class="viewer-toolbar">
+        <div class="vcm-viewer-toolbar">
+          <div>
+            <span class="vcm-live-indicator"></span>
             <span>MODEL VIEWER</span>
-
-            <button
-              type="button"
-              id="resetView"
-              class="small-text-button"
-            >
-              RESET VIEW
-            </button>
           </div>
 
-          <div class="model-viewer" id="modelViewer">
+          <button type="button" id="resetView"
+            class="vcm-reset-button">
+            RESET VIEW ↻
+          </button>
+        </div>
 
-            <div
-              class="viewer-placeholder"
-              id="viewerPlaceholder"
-            >
-              <span class="placeholder-mark">VCM</span>
-              <p>YOUR MODEL WILL APPEAR HERE</p>
-              <span>Upload a 3D model to begin</span>
-            </div>
+        <div class="model-viewer" id="modelViewer">
 
-          </div>
-
-          <div class="viewer-footer">
-            <span>ROTATE / ZOOM / INSPECT</span>
-            <span>INTERACTIVE PREVIEW</span>
+          <div class="viewer-placeholder" id="viewerPlaceholder">
+            <span class="placeholder-mark">VCM</span>
+            <p>YOUR MODEL WILL APPEAR HERE</p>
+            <span>Upload a 3D model to begin</span>
           </div>
 
         </div>
 
+        <div class="vcm-viewer-footer">
+          <span>ROTATE / ZOOM / INSPECT</span>
+          <span>INTERACTIVE 3D PREVIEW</span>
+        </div>
 
-        <input
-          type="hidden"
-          name="model_analysis"
-          id="modelAnalysis"
-        >
+      </div>
+
+      <input type="hidden" name="model_analysis" id="modelAnalysis">
 
 
-        <!-- 03 MEASUREMENTS -->
+      <!-- MEASUREMENTS -->
 
-        <div class="form-section-title">
-          <span>03</span>
+      <div class="vcm-form-heading vcm-measurement-heading">
+        <span>03</span>
+        <div>
           <h3>Model measurements</h3>
+          <p>Automatically detected from your uploaded model.</p>
+        </div>
+      </div>
+
+      <div class="vcm-unit-row">
+        <span>DISPLAY UNITS</span>
+
+        <select id="displayUnit">
+          <option value="mm">Millimeters (mm)</option>
+          <option value="cm">Centimeters (cm)</option>
+          <option value="in">Inches (in)</option>
+        </select>
+      </div>
+
+      <div class="measurement-grid">
+
+        <div class="measurement">
+          <span>WIDTH</span>
+          <strong id="model-width">—</strong>
         </div>
 
-        <div class="unit-control">
-
-          <span>DISPLAY UNITS</span>
-
-          <select id="displayUnit">
-            <option value="mm">Millimeters (mm)</option>
-            <option value="cm">Centimeters (cm)</option>
-            <option value="in">Inches (in)</option>
-          </select>
-
+        <div class="measurement">
+          <span>DEPTH</span>
+          <strong id="model-depth">—</strong>
         </div>
 
-
-        <div class="measurement-grid">
-
-          <div class="measurement">
-            <span>WIDTH</span>
-            <strong id="model-width">—</strong>
-          </div>
-
-          <div class="measurement">
-            <span>DEPTH</span>
-            <strong id="model-depth">—</strong>
-          </div>
-
-          <div class="measurement">
-            <span>HEIGHT</span>
-            <strong id="model-height">—</strong>
-          </div>
-
-          <div class="measurement">
-            <span>SURFACE AREA</span>
-            <strong id="model-area">—</strong>
-          </div>
-
-          <div class="measurement">
-            <span>EST. VOLUME</span>
-            <strong id="model-volume">—</strong>
-          </div>
-
+        <div class="measurement">
+          <span>HEIGHT</span>
+          <strong id="model-height">—</strong>
         </div>
 
-
-        <!-- BUILD VOLUME -->
-
-        <div class="printer-check">
-
-          <div class="printer-check-heading">
-            <h4>Build Volume</h4>
-            <span>Maximum supported dimensions</span>
-          </div>
-
-          <div class="printer-result">
-            <strong>MAX VOLUME</strong>
-            <span>256 × 256 × 256 mm</span>
-            <b id="max-volume-fit">Waiting for model</b>
-          </div>
-
+        <div class="measurement">
+          <span>SURFACE AREA</span>
+          <strong id="model-area">—</strong>
         </div>
 
+        <div class="measurement">
+          <span>ESTIMATED VOLUME</span>
+          <strong id="model-volume">—</strong>
+        </div>
 
-        <!-- 04 PROJECT SPECIFICATIONS -->
+      </div>
 
-        <div class="form-section-title">
-          <span>04</span>
+
+      <!-- BUILD VOLUME -->
+
+      <div class="vcm-build-panel">
+
+        <div class="vcm-build-top">
+          <div>
+            <p class="eyebrow">MANUFACTURING LIMITS</p>
+            <h3>Build volume</h3>
+          </div>
+
+          <span>MAX CAPACITY</span>
+        </div>
+
+        <div class="vcm-build-dimensions">
+          256 <span>×</span> 256 <span>×</span> 256
+          <small>MM</small>
+        </div>
+
+        <div class="vcm-build-bottom">
+          <span>Maximum supported dimensions</span>
+          <strong id="max-volume-fit">Waiting for model</strong>
+        </div>
+
+      </div>
+
+
+      <!-- PROJECT DETAILS -->
+
+      <div class="vcm-form-heading vcm-project-heading">
+        <span>04</span>
+        <div>
           <h3>Project specifications</h3>
+          <p>Tell us how you would like your design manufactured.</p>
         </div>
+      </div>
 
 
-        <div class="form-two-col">
+      <div class="vcm-form-group-title">
+        <span>YOUR INFORMATION</span>
+      </div>
 
-          <label>
-            Full name
-            <input
-              type="text"
-              name="name"
-              autocomplete="name"
-              required
-            >
-          </label>
+      <div class="form-two-col">
 
-
-          <label>
-            Email address
-            <input
-              type="email"
-              name="email"
-              autocomplete="email"
-              required
-            >
-          </label>
-
-
-          <label>
-            Material preference
-
-            <select name="material" required>
-              <option value="">Select material</option>
-              <option value="PLA">PLA</option>
-              <option value="PETG">PETG</option>
-              <option value="ABS">ABS</option>
-              <option value="ASA">ASA</option>
-              <option value="TPU">TPU</option>
-              <option value="Other">Other / Unsure</option>
-            </select>
-          </label>
-
-
-          <label>
-            Color preference
-            <input
-              type="text"
-              name="color"
-              placeholder="e.g. Matte black"
-            >
-          </label>
-
-
-          <label>
-            Quantity
-            <input
-              type="number"
-              name="quantity"
-              min="1"
-              max="1000"
-              value="1"
-              required
-            >
-          </label>
-
-
-          <label>
-            Surface quality
-
-            <select name="quality" required>
-              <option value="">Select preference</option>
-              <option value="Standard">Standard</option>
-              <option value="Fine">Fine</option>
-              <option value="High detail">High detail</option>
-            </select>
-          </label>
-
-
-          <label class="form-field-full">
-            Desired dimensions or modifications
-
-            <input
-              type="text"
-              name="dimensions"
-              placeholder="Optional"
-            >
-          </label>
-
-
-          <label class="form-field-full">
-            Additional project details
-
-            <textarea
-              name="details"
-              rows="5"
-              placeholder="Describe your project, intended use, or special requirements..."
-            ></textarea>
-          </label>
-
-        </div>
-
-
-        <!-- CONSENT -->
-
-        <label class="consent-line">
-
-          <input
-            type="checkbox"
-            id="accuracyConsent"
-            required
-          >
-
-          <span>
-            I understand that displayed measurements are estimates
-            and that VCM must review the model before confirming a quote.
-          </span>
-
+        <label>
+          Full name
+          <input type="text" name="name"
+            placeholder="Your full name"
+            autocomplete="name" required>
         </label>
 
+        <label>
+          Email address
+          <input type="email" name="email"
+            placeholder="you@example.com"
+            autocomplete="email" required>
+        </label>
 
-        <!-- SUBMIT -->
+      </div>
 
-        <button
-          type="submit"
-          id="quoteSubmit"
-          class="button button-dark"
-        >
+
+      <div class="vcm-form-group-title">
+        <span>PRINT PREFERENCES</span>
+      </div>
+
+      <div class="form-two-col">
+
+        <label>
+          Material preference
+
+          <select name="material" required>
+            <option value="">Select material</option>
+            <option value="PLA">PLA</option>
+            <option value="PETG">PETG</option>
+            <option value="ABS">ABS</option>
+            <option value="ASA">ASA</option>
+            <option value="TPU">TPU</option>
+            <option value="Other / Unsure">Other / Unsure</option>
+          </select>
+        </label>
+
+        <label>
+          Color preference
+          <input type="text" name="color"
+            placeholder="e.g. Matte black">
+        </label>
+
+        <label>
+          Quantity
+          <input type="number" name="quantity"
+            min="1" max="1000" value="1" required>
+        </label>
+
+        <label>
+          Surface quality
+
+          <select name="quality" required>
+            <option value="">Select preference</option>
+            <option value="Standard">Standard</option>
+            <option value="Fine">Fine</option>
+            <option value="High detail">High detail</option>
+          </select>
+        </label>
+
+      </div>
+
+
+      <div class="vcm-form-group-title">
+        <span>PROJECT DETAILS</span>
+      </div>
+
+      <div class="vcm-form-full">
+
+        <label>
+          Desired dimensions or modifications
+
+          <input type="text" name="dimensions"
+            placeholder="Describe any requested changes (optional)">
+        </label>
+
+        <label>
+          Additional project details
+
+          <textarea name="details" rows="5"
+            placeholder="Describe your project, intended use, or special requirements..."></textarea>
+        </label>
+
+      </div>
+
+
+      <!-- CONSENT -->
+
+      <label class="consent-line">
+        <input type="checkbox" id="accuracyConsent" required>
+
+        <span>
+          I understand that displayed measurements are estimates
+          and VCM must review my model before confirming a quote.
+        </span>
+      </label>
+
+
+      <!-- SUBMIT -->
+
+      <div class="vcm-submit-area">
+
+        <button type="submit" id="quoteSubmit"
+          class="button button-dark">
           Submit Quote Request <span>↗</span>
         </button>
 
-        <p
-          class="form-status"
-          id="quoteStatus"
-          aria-live="polite"
-        ></p>
+        <p class="form-status" id="quoteStatus" aria-live="polite"></p>
 
         <p class="form-footnote">
           Submitting a request does not guarantee manufacturing
           acceptance or a confirmed price.
         </p>
 
-      </form>
-
-    </section>
-
-
-    <!-- PROCESS -->
-
-    <section class="process-strip section-pad">
-
-      <p class="eyebrow">THE VCM PROCESS</p>
-
-      <div class="process-steps">
-
-        <div>
-          <span>01</span>
-          <h3>Upload</h3>
-          <p>Submit your 3D model.</p>
-        </div>
-
-        <div>
-          <span>02</span>
-          <h3>Analyze</h3>
-          <p>Review model measurements.</p>
-        </div>
-
-        <div>
-          <span>03</span>
-          <h3>Review</h3>
-          <p>VCM reviews your project.</p>
-        </div>
-
-        <div>
-          <span>04</span>
-          <h3>Quote</h3>
-          <p>Receive a manufacturing estimate.</p>
-        </div>
-
       </div>
 
-    </section>
+    </form>
 
-  </main>
+  </section>
+
+</main>
 
 
-  <!-- FOOTER -->
+<!-- FOOTER -->
 
-  <footer class="site-footer">
+<footer class="site-footer">
 
-    <a href="index.html" class="brand brand-footer">
-      VELLERO
-    </a>
+  <a href="./index.html" class="brand brand-footer">VELLERO</a>
 
-    <p>VCM — Vellero Custom Manufacturing</p>
+  <p>VCM — Vellero Custom Manufacturing</p>
 
-    <div>
-      <a href="index.html">Home</a>
-      <a href="contact.html">Contact</a>
-    </div>
+  <div>
+    <a href="./index.html">Home</a>
+    <a href="./laser-services.html">Laser Services</a>
+    <a href="./contact.html">Contact</a>
+  </div>
 
-    <small>
-      © <span id="year"></span> Vellero. All rights reserved.
-    </small>
+  <small>© <span id="year"></span> Vellero. All rights reserved.</small>
 
-  </footer>
+</footer>
 
 </body>
 </html>
