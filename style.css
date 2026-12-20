@@ -2704,5 +2704,92 @@ h2 em {
   }
 
 }
+   
+/* VCM LAYOUT ALIGNMENT FIX */
+
+.vcm-process-section,
+.vcm-configurator {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.vcm-process-heading,
+.vcm-configurator-heading,
+.vcm-process-grid,
+.vcm-quote-form {
+  width: 100%;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.vcm-process-heading,
+.vcm-configurator-heading {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  align-items: end;
+  gap: 50px;
+}
+
+.vcm-process-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.vcm-process-step {
+  min-width: 0;
+}
+
+.vcm-configurator .form-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  width: 100%;
+}
+
+.vcm-configurator .measurement-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+}
+
+.vcm-configurator .vcm-viewer-shell,
+.vcm-configurator .vcm-build-panel {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.vcm-configurator .vcm-form-heading {
+  width: 100%;
+}
+
+.vcm-configurator input:not([type="checkbox"]),
+.vcm-configurator select,
+.vcm-configurator textarea {
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+@media (max-width: 800px) {
+  .vcm-process-heading,
+  .vcm-configurator-heading {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .vcm-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 520px) {
+  .vcm-configurator .form-two-col {
+    grid-template-columns: 1fr;
+  }
+
+  .vcm-configurator .measurement-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 
 }
