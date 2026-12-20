@@ -2005,4 +2005,79 @@ h2 em {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+   /* FULL-WIDTH VELLERO HERO BACKGROUND */
+
+.hero.hero-image {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  width: 100%;
+  min-height: 720px;
+  height: calc(100vh - 132px);
+
+  padding: 80px 6.2%;
+  margin: 0;
+
+  overflow: hidden;
+
+  background-image: url("./vhantom-hero.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* TEXT POSITIONING */
+
+.hero-image .hero-copy {
+  position: relative;
+  z-index: 2;
+
+  width: 48%;
+  max-width: 700px;
+}
+
+.hero-image .hero-copy h1 {
+  color: #121212;
+}
+
+.hero-image .hero-copy .hero-description {
+  color: #38332f;
+  max-width: 540px;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .hero.hero-image {
+    min-height: 680px;
+    height: auto;
+    background-position: 58% center;
+    padding: 80px 5%;
+  }
+
+  .hero-image .hero-copy {
+    width: 65%;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .hero.hero-image {
+    min-height: 750px;
+    height: auto;
+    align-items: flex-start;
+    padding: 65px 6%;
+    background-position: 65% center;
+  }
+
+  .hero-image .hero-copy {
+    width: 100%;
+  }
+
+  .hero-image .hero-copy h1 {
+    font-size: clamp(46px, 12vw, 66px);
+  }
+}
 }
